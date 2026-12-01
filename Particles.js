@@ -1,6 +1,6 @@
 import { Renderer, Camera, Geometry, Program, Mesh } from './ogl.js';
 
-const defaultColors = ['#ffffff', '#ffffff', '#ffffff'];
+const defaultColors = ['#f5f7f5', '#245940', '#5c9476'];
 
 const hexToRgb = (hex) => {
   hex = hex.replace(/^#/, '');
@@ -21,7 +21,7 @@ const vertex = /* glsl */ `
   attribute vec3 position;
   attribute vec4 random;
   attribute vec3 color;
-  
+
   uniform mat4 modelMatrix;
   uniform mat4 viewMatrix;
   uniform mat4 projectionMatrix;
@@ -29,23 +29,23 @@ const vertex = /* glsl */ `
   uniform float uSpread;
   uniform float uBaseSize;
   uniform float uSizeRandomness;
-  
+
   varying vec4 vRandom;
   varying vec3 vColor;
-  
+
   void main() {
     vRandom = random;
     vColor = color;
-    
+
     vec3 pos = position * uSpread;
     pos.z *= 10.0;
-    
+
     vec4 mPos = modelMatrix * vec4(pos, 1.0);
     float t = uTime;
-    mPos.x += sin(t * random.z + 6.28 * random.w) * mix(0.1, 1.5, random.x);
-    mPos.y += sin(t * random.y + 6.28 * random.x) * mix(0.1, 1.5, random.w);
-    mPos.z += sin(t * random.w + 6.28 * random.y) * mix(0.1, 1.5, random.z);
-    
+    mPos.x += sin(t * random.z + 6.28 * random.w) * mix(0.1, 1.3, random.x);
+    mPos.y += sin(t * random.y + 6.28 * random.x) * mix(0.1, 1.3, random.w);
+    mPos.z += sin(t * random.w + 6.28 * random.y) * mix(0.1, 1.3, random.z);
+
     vec4 mvPos = viewMatrix * mPos;
 
     if (uSizeRandomness == 0.0) {
@@ -60,44 +60,42 @@ const vertex = /* glsl */ `
 
 const fragment = /* glsl */ `
   precision highp float;
-  
-  uniform float uTime;
+
   uniform float uAlphaParticles;
   varying vec4 vRandom;
   varying vec3 vColor;
-  
+
   void main() {
     vec2 uv = gl_PointCoord.xy;
     float d = length(uv - vec2(0.5));
-    
-    if(uAlphaParticles < 0.5) {
-      if(d > 0.5) {
-        discard;
-      }
-      gl_FragColor = vec4(vColor + 0.2 * sin(uv.yxx + uTime + vRandom.y * 6.28), 1.0);
+
+    if (uAlphaParticles < 0.5) {
+      if (d > 0.5) discard;
+      gl_FragColor = vec4(vColor, 0.55);
     } else {
-      float circle = smoothstep(0.5, 0.4, d) * 0.8;
-      gl_FragColor = vec4(vColor + 0.2 * sin(uv.yxx + uTime + vRandom.y * 6.28), circle);
+      float circle = smoothstep(0.5, 0.25, d) * (0.28 + 0.25 * vRandom.x);
+      gl_FragColor = vec4(vColor, circle);
     }
   }
 `;
 
 /**
- * Initializes interactive 3D WebGL Particles inside a container element.
+ * Initializes subtle WebGL atmospheric particles in monochrome & dark forest green.
  */
 export function initParticles(container, options = {}) {
   if (!container) return null;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
 
   const {
-    particleCount = 200,
-    particleSpread = 10,
-    speed = 0.1,
-    particleColors = ['#F97316'],
+    particleCount = 130,
+    particleSpread = 11,
+    speed = 0.08,
+    particleColors = defaultColors,
     moveParticlesOnHover = true,
-    particleHoverFactor = 1,
-    alphaParticles = false,
-    particleBaseSize = 100,
-    sizeRandomness = 1,
+    particleHoverFactor = 0.85,
+    alphaParticles = true,
+    particleBaseSize = 68,
+    sizeRandomness = 0.8,
     cameraDistance = 20,
     disableRotation = false,
     pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
@@ -110,8 +108,7 @@ export function initParticles(container, options = {}) {
       depth: false,
       alpha: true
     });
-  } catch (err) {
-    console.warn('[Particles] WebGL initialization failed:', err);
+  } catch {
     return null;
   }
 
@@ -135,25 +132,17 @@ export function initParticles(container, options = {}) {
   resize();
 
   const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
-  let clickImpulse = 0;
 
   const handleMouseMove = (e) => {
     const rect = container.getBoundingClientRect();
     const width = rect.width || window.innerWidth;
     const height = rect.height || window.innerHeight;
-    const x = ((e.clientX - rect.left) / width) * 2 - 1;
-    const y = -(((e.clientY - rect.top) / height) * 2 - 1);
-    mouse.targetX = x;
-    mouse.targetY = y;
-  };
-
-  const handleMouseDown = () => {
-    clickImpulse = 1.0;
+    mouse.targetX = ((e.clientX - rect.left) / width) * 2 - 1;
+    mouse.targetY = -(((e.clientY - rect.top) / height) * 2 - 1);
   };
 
   if (moveParticlesOnHover) {
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mousedown', handleMouseDown, { passive: true });
   }
 
   const count = particleCount;
@@ -213,24 +202,19 @@ export function initParticles(container, options = {}) {
 
     program.uniforms.uTime.value = elapsed * 0.001;
 
-    // Smooth lerp mouse tracking
-    mouse.x += (mouse.targetX - mouse.x) * 0.08;
-    mouse.y += (mouse.targetY - mouse.y) * 0.08;
-    clickImpulse *= 0.93;
+    mouse.x += (mouse.targetX - mouse.x) * 0.06;
+    mouse.y += (mouse.targetY - mouse.y) * 0.06;
 
     if (moveParticlesOnHover) {
       particles.position.x = -mouse.x * particleHoverFactor;
       particles.position.y = -mouse.y * particleHoverFactor;
-      particles.position.z = Math.sin(elapsed * 0.001) * 0.15 + clickImpulse * 0.6;
-    } else {
-      particles.position.x = 0;
-      particles.position.y = 0;
+      particles.position.z = Math.sin(elapsed * 0.001) * 0.12;
     }
 
     if (!disableRotation) {
-      particles.rotation.x = Math.sin(elapsed * 0.0002) * 0.1 + (moveParticlesOnHover ? mouse.y * 0.2 : 0);
-      particles.rotation.y = Math.cos(elapsed * 0.0005) * 0.15 - (moveParticlesOnHover ? mouse.x * 0.25 : 0);
-      particles.rotation.z += 0.01 * speed;
+      particles.rotation.x = Math.sin(elapsed * 0.0002) * 0.08 + (moveParticlesOnHover ? mouse.y * 0.15 : 0);
+      particles.rotation.y = Math.cos(elapsed * 0.0004) * 0.12 - (moveParticlesOnHover ? mouse.x * 0.18 : 0);
+      particles.rotation.z += 0.008 * speed;
     }
 
     renderer.render({ scene: particles, camera });
@@ -243,7 +227,6 @@ export function initParticles(container, options = {}) {
       window.removeEventListener('resize', resize);
       if (moveParticlesOnHover) {
         window.removeEventListener('mousemove', handleMouseMove);
-        window.removeEventListener('mousedown', handleMouseDown);
       }
       cancelAnimationFrame(animationFrameId);
       if (container.contains(gl.canvas)) {

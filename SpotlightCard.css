@@ -2,8 +2,8 @@
 .custom-spotlight-card {
   position: relative;
   overflow: hidden;
-  --spotlight-color: rgba(0, 229, 255, 0.2);
-  --spotlight-radius: 280px;
+  --spotlight-color: rgba(36, 89, 64, 0.22);
+  --spotlight-radius: 300px;
 }
 
 .custom-spotlight-card::before {
@@ -15,9 +15,9 @@
   opacity: 0;
   transition: opacity 0.35s ease;
   background: radial-gradient(
-    circle var(--spotlight-radius, 280px) at var(--mouse-x, -999px) var(--mouse-y, -999px),
-    var(--spotlight-color, rgba(0, 229, 255, 0.2)),
-    transparent 80%
+    circle var(--spotlight-radius, 300px) at var(--mouse-x, -999px) var(--mouse-y, -999px),
+    var(--spotlight-color, rgba(36, 89, 64, 0.22)),
+    transparent 75%
   );
   z-index: 1;
 }
@@ -27,7 +27,7 @@
   opacity: 1;
 }
 
-.custom-spotlight-card > * {
+.custom-spotlight-card > *:not(.hud-corners) {
   position: relative;
   z-index: 2;
 }

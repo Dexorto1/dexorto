@@ -1,20 +1,18 @@
 /**
- * SpotlightCard component for interactive spotlight glow on hover.
+ * SpotlightCard component for subtle dark-green / monochrome spotlight tracking on hover.
  */
 export function initSpotlightCard(element, options = {}) {
-  if (!element) return;
-  const spotlightColor = options.spotlightColor || 'rgba(0, 229, 255, 0.2)';
-  const radius = options.radius || 280;
+  if (!element) return null;
+  const spotlightColor = options.spotlightColor || 'rgba(36, 89, 64, 0.22)';
+  const radius = options.radius || 300;
 
   element.style.setProperty('--spotlight-color', spotlightColor);
   element.style.setProperty('--spotlight-radius', `${radius}px`);
 
   const handleMouseMove = (e) => {
     const rect = element.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    element.style.setProperty('--mouse-x', `${x}px`);
-    element.style.setProperty('--mouse-y', `${y}px`);
+    element.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    element.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
   };
 
   const handleMouseEnter = () => {
@@ -38,12 +36,8 @@ export function initSpotlightCard(element, options = {}) {
   };
 }
 
-/**
- * Initializes all elements matching a selector with the Spotlight effect.
- */
 export function initAllSpotlights(selector = '.custom-spotlight-card', options = {}) {
-  const elements = document.querySelectorAll(selector);
-  elements.forEach((el) => initSpotlightCard(el, options));
+  document.querySelectorAll(selector).forEach((el) => initSpotlightCard(el, options));
 }
 
 export default initSpotlightCard;

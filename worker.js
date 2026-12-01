@@ -1,31 +1,33 @@
-const RATE_LIMIT_WINDOW = 480 * 1000; // 480 seconds
-const RATE_LIMIT_MAX = 10; // 10 messages
-const ipRateLimits = new Map();
+const MESSAGE_COOLDOWN_MS = 15 * 1000; // 15 seconds between each message per IP
+const ipLastMessageAt = new Map();
 
-function checkRateLimit(ip) {
-  const now = Date.now();
-  let timestamps = ipRateLimits.get(ip) || [];
-  timestamps = timestamps.filter((time) => now - time < RATE_LIMIT_WINDOW);
+export function checkRateLimit(ip, now = Date.now()) {
+  const lastAt = ipLastMessageAt.get(ip);
 
-  if (timestamps.length >= RATE_LIMIT_MAX) {
-    const oldest = timestamps[0];
-    const retryAfter = Math.ceil((RATE_LIMIT_WINDOW - (now - oldest)) / 1000);
-    return { limited: true, retryAfter };
+  if (typeof lastAt === "number") {
+    const elapsed = now - lastAt;
+    if (elapsed < MESSAGE_COOLDOWN_MS) {
+      const retryAfter = Math.max(1, Math.ceil((MESSAGE_COOLDOWN_MS - elapsed) / 1000));
+      return { limited: true, retryAfter };
+    }
   }
 
-  timestamps.push(now);
-  ipRateLimits.set(ip, timestamps);
+  ipLastMessageAt.set(ip, now);
 
-  // Periodic cleanup of stale IPs
-  if (ipRateLimits.size > 1000) {
-    for (const [key, times] of ipRateLimits.entries()) {
-      if (times.every((t) => now - t >= RATE_LIMIT_WINDOW)) {
-        ipRateLimits.delete(key);
+  // Periodic cleanup of expired cooldown records
+  if (ipLastMessageAt.size > 1000) {
+    for (const [key, timestamp] of ipLastMessageAt.entries()) {
+      if (now - timestamp >= MESSAGE_COOLDOWN_MS) {
+        ipLastMessageAt.delete(key);
       }
     }
   }
 
   return { limited: false };
+}
+
+export function resetRateLimits() {
+  ipLastMessageAt.clear();
 }
 
 const getCorsHeaders = (request) => {
@@ -54,7 +56,7 @@ export default {
     const { limited, retryAfter } = checkRateLimit(clientIp);
     if (limited) {
       return json(
-        { error: `Rate limit reached: max 10 messages per 480 seconds. Please try again in ${retryAfter}s.` },
+        { error: `Rate limit reached: please wait ${retryAfter}s before sending another message.` },
         429,
         { ...cors, "Retry-After": String(retryAfter) }
       );
@@ -76,7 +78,7 @@ export default {
           embeds: [
             {
               title: "New contact form message",
-              color: 12451192,
+              color: 1457451,
               fields: [
                 { name: "Name", value: name.trim() },
                 { name: "Email", value: email.trim() },

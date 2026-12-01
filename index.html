@@ -3,267 +3,918 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="The digital corner of Neel Upadhyay, known online as dexorto." />
+    <meta
+      name="description"
+      content="Neel Upadhyay (dexorto) — Python developer, automation engineer, and Linux workflow builder. Portfolio and projects from GitHub @Dexorto1."
+    />
     <title>dexorto — Neel Upadhyay</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23060807'/%3E%3Crect x='11' y='11' width='10' height='10' transform='rotate(45 16 16)' fill='%23245940' stroke='%23f5f7f5' stroke-width='1.5'/%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body class="is-loading">
+    <!-- Anime Opening Shutter Curtain -->
+    <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+      <div class="curtain-panel curtain-top"></div>
+      <div class="curtain-panel curtain-bottom"></div>
+      <div class="curtain-emblem">
+        <span class="curtain-code">SYS // INIT</span>
+        <span class="curtain-title">DEXORTO</span>
+        <span class="curtain-line"></span>
+      </div>
+    </div>
+
+    <!-- Scroll Progress Rail -->
+    <div class="scroll-rail" aria-hidden="true">
+      <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
+    </div>
+
+    <!-- Ambient Anime Petal / Geometric Field & Subtle Grain -->
+    <canvas id="anime-canvas" class="anime-canvas" aria-hidden="true"></canvas>
     <div id="particles-bg" class="particles-bg" aria-hidden="true"></div>
     <div class="noise" aria-hidden="true"></div>
+
+    <!-- Custom Refined Animatic Cursor Objects -->
     <div id="cursor-ambient-bg" class="cursor-ambient-bg" aria-hidden="true"></div>
-    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
-    <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
-    <header class="site-header">
-      <a class="brand" href="#top" aria-label="dexorto home">dexorto<span>_</span></a>
-      <nav class="header-links" aria-label="Social links">
-        <a class="header-link" href="https://github.com/Dexorto1" target="_blank" rel="noreferrer">github <span>↗</span></a>
-        <a class="header-link" href="https://www.instagram.com/dexorto" target="_blank" rel="noreferrer">instagram <span>↗</span></a>
+    <canvas id="cursor-trail-canvas" class="cursor-trail-canvas" aria-hidden="true"></canvas>
+    <div id="cursor-ring" class="cursor-ring" aria-hidden="true">
+      <svg class="cursor-svg" viewBox="0 0 60 60" width="60" height="60" fill="none">
+        <!-- Outer segmented animatic brackets -->
+        <g class="cursor-brackets">
+          <path d="M12 20V12H20" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+          <path d="M40 12H48V20" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+          <path d="M48 40V48H40" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+          <path d="M20 48H12V40" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+        </g>
+        <!-- Inner orbital dashed ring -->
+        <circle
+          class="cursor-orbit"
+          cx="30"
+          cy="30"
+          r="17"
+          stroke="currentColor"
+          stroke-width="1"
+          stroke-dasharray="4 5"
+        />
+        <!-- Cardinal precision ticks -->
+        <g class="cursor-ticks">
+          <line x1="30" y1="5" x2="30" y2="9" stroke="currentColor" stroke-width="1.2" />
+          <line x1="30" y1="51" x2="30" y2="55" stroke="currentColor" stroke-width="1.2" />
+          <line x1="5" y1="30" x2="9" y2="30" stroke="currentColor" stroke-width="1.2" />
+          <line x1="51" y1="30" x2="55" y2="30" stroke="currentColor" stroke-width="1.2" />
+        </g>
+      </svg>
+    </div>
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true">
+      <svg class="cursor-core-svg" viewBox="0 0 20 20" width="16" height="16" fill="none">
+        <path
+          d="M10 1.5L12.3 7.7L18.5 10L12.3 12.3L10 18.5L7.7 12.3L1.5 10L7.7 7.7L10 1.5Z"
+          fill="#060807"
+          stroke="#f5f7f5"
+          stroke-width="1.2"
+        />
+        <circle cx="10" cy="10" r="1.8" fill="#5c9476" />
+      </svg>
+    </div>
+
+    <!-- Top Navigation -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="dexorto home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">dexorto</span>
+          <span class="brand-tag">//01</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="#projects">Projects</a>
+          <a class="nav-link" href="#activity">Activity</a>
+          <a class="nav-link" href="#stack">Stack</a>
+          <a class="nav-link" href="#journey">Timeline</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="header-github"
+            href="https://github.com/Dexorto1"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>@Dexorto1</span>
+            <span class="arrow">↗</span>
+          </a>
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+        <a class="mobile-nav-link" href="#projects">01 / Projects</a>
+        <a class="mobile-nav-link" href="#activity">02 / Activity</a>
+        <a class="mobile-nav-link" href="#stack">03 / Stack</a>
+        <a class="mobile-nav-link" href="#journey">04 / Timeline</a>
+        <a class="mobile-nav-link" href="#contact">05 / Contact</a>
+        <a
+          class="mobile-nav-link"
+          href="https://github.com/Dexorto1"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub @Dexorto1 ↗
+        </a>
       </nav>
     </header>
 
     <main id="top">
+      <!-- Hero Section -->
       <section class="hero">
-        <p class="eyebrow"><span class="status-dot"></span> Neel Upadhyay / portfolio</p>
-        <h1>Hey, I’m <em>Neel</em><br />Upadhyay.</h1>
-        <div class="hero-bottom">
-          <p class="intro">I’m the person behind <strong>dexorto</strong> — building through code, Linux, open source, and community.</p>
-          <a class="scroll-cue" href="#journey">explore journey <span>↓</span></a>
-        </div>
-        <div class="orb orb-one"></div>
-        <div class="orb orb-two"></div>
-        <div class="grid-mark" aria-hidden="true"></div>
-      </section>
-
-      <section class="journey" id="journey">
-        <div class="section-head">
-          <div class="section-title-wrap">
-            <p class="eyebrow">01 / the timeline</p>
-            <h2>How it <em>started.</em></h2>
-          </div>
-          <p class="section-desc">Small discoveries turned into a world I’m still excited to explore.</p>
-        </div>
-
-        <div class="timeline">
-          <article class="moment reveal custom-spotlight-card">
-            <p class="year">2024</p>
-            <div class="moment-body">
-              <p class="index">// 01</p>
-              <h3>The first <em>spark.</em></h3>
-              <p>Got introduced to coding and the creative, problem-solving world behind it. That was the year I started looking under the hood.</p>
-              <div class="tags"><span>coding</span><span>curiosity</span><span>first steps</span></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow-row anime-slice" style="--delay: 0.1s">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="eyebrow">NEEL UPADHYAY &nbsp;/&nbsp; GITHUB: DEXORTO1</span>
             </div>
-          </article>
 
-          <article class="moment reveal custom-spotlight-card">
-            <p class="year">2025</p>
-            <div class="moment-body">
-              <p class="index">// 02</p>
-              <h3>Found the <em>open world.</em></h3>
-              <p>Learned my way around various Linux distros and discovered GitHub — a whole new way to learn, share, and build in the open.</p>
-              <div class="tags"><span>linux</span><span>distros</span><span>github</span></div>
-            </div>
-          </article>
+            <h1 class="hero-title anime-slice" style="--delay: 0.22s">
+              <span class="title-line">Precision</span>
+              <span class="title-line">Automation &amp;</span>
+              <span class="title-line accent-italic">Linux Craft.</span>
+            </h1>
 
-          <article class="moment reveal custom-spotlight-card">
-            <p class="year">2026</p>
-            <div class="moment-body">
-              <p class="index">// 03</p>
-              <h3>Made it <em>real.</em></h3>
-              <p>Created a few Discord-focused projects and kept turning what I learned into things people can actually use.</p>
-              <div class="tags"><span>discord</span><span>projects</span><span>building</span></div>
-            </div>
-          </article>
-        </div>
-      </section>
+            <p class="hero-intro anime-slice" style="--delay: 0.35s">
+              I’m <strong>Neel Upadhyay</strong> (<strong>dexorto</strong>) — Python developer and
+              automation engineer crafting CLI tooling, intelligent desktop assistants, and custom
+              Hyprland &amp; KDE Plasma workflows.
+            </p>
 
-      <section class="skills" id="skills">
-        <div class="section-head">
-          <div class="section-title-wrap">
-            <p class="eyebrow">02 / capabilities</p>
-            <h2>Tools &amp;<br /><em>stack.</em></h2>
-          </div>
-          <p class="section-desc">Languages, environments, and tools I use to turn curiosity into functional software.</p>
-        </div>
-
-        <div class="skills-grid">
-          <div class="skill-card reveal custom-spotlight-card">
-            <div class="skill-icon">// 01</div>
-            <h3>Languages</h3>
-            <p>Core programming languages for automation, algorithms, and system-level experimentation.</p>
-            <div class="tags">
-              <span>Python</span>
-              <span>C++</span>
-              <span>Bash</span>
+            <div class="hero-cta-row anime-slice" style="--delay: 0.48s">
+              <a class="btn btn-primary" href="#projects">
+                <span>Explore Projects</span>
+                <span class="btn-arrow">↓</span>
+              </a>
+              <a
+                class="btn btn-outline"
+                href="https://github.com/Dexorto1"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>GitHub Profile</span>
+                <span class="btn-arrow">↗</span>
+              </a>
             </div>
           </div>
 
-          <div class="skill-card reveal custom-spotlight-card">
-            <div class="skill-icon">// 02</div>
-            <h3>Web &amp; Backend</h3>
-            <p>Building responsive APIs, asynchronous services, and modern interactive user interfaces.</p>
-            <div class="tags">
-              <span>FastAPI</span>
-              <span>Node.js</span>
-              <span>React 19</span>
-              <span>REST APIs</span>
-              <span>Cloudflare</span>
+          <!-- Anime Editorial HUD / Dossier Card -->
+          <aside class="hero-dossier anime-panel" style="--delay: 0.35s" aria-label="Developer profile dossier">
+            <div class="hud-corners" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
             </div>
-          </div>
+            <div class="dossier-head">
+              <span class="dossier-id">FILE // DEX-01</span>
+              <span class="dossier-badge" id="gh-sync-badge">SYNCING...</span>
+            </div>
 
-          <div class="skill-card reveal custom-spotlight-card">
-            <div class="skill-icon">// 03</div>
-            <h3>Systems &amp; OS</h3>
-            <p>Deep familiarity with UNIX environments, custom window managers, and workflow automation.</p>
-            <div class="tags">
-              <span>Linux</span>
-              <span>Hyprland</span>
-              <span>Git &amp; GitHub</span>
-              <span>Docker</span>
-              <span>Neovim</span>
+            <div class="dossier-identity">
+              <div class="dossier-avatar-ring">
+                <img
+                  id="gh-avatar"
+                  src="https://avatars.githubusercontent.com/u/250877741?v=4"
+                  alt="Dexorto1 GitHub avatar"
+                  width="64"
+                  height="64"
+                  loading="eager"
+                />
+              </div>
+              <div>
+                <p class="dossier-name">Neel Upadhyay</p>
+                <p class="dossier-handle">github.com/Dexorto1</p>
+              </div>
             </div>
-          </div>
 
-          <div class="skill-card reveal custom-spotlight-card">
-            <div class="skill-icon">// 04</div>
-            <h3>Specializations</h3>
-            <p>Domain-specific systems, bot architectures, and high-performance automation pipelines.</p>
-            <div class="tags">
-              <span>Automation Engines</span>
-              <span>Discord Bots</span>
-              <span>Web Scraping</span>
-              <span>CLI Tooling</span>
-              <span>WebGL</span>
+            <dl class="dossier-specs">
+              <div class="spec-row">
+                <dt>Primary</dt>
+                <dd>Python &amp; FastAPI</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Repositories</dt>
+                <dd id="gh-repos">9 Public Repositories</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Contributions</dt>
+                <dd id="gh-contrib-total">Loading live...</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Network</dt>
+                <dd id="gh-network">Syncing GitHub...</dd>
+              </div>
+              <div class="spec-row">
+                <dt>Stars</dt>
+                <dd id="gh-stars">Syncing...</dd>
+              </div>
+            </dl>
+
+            <div class="dossier-footer">
+              <span class="dossier-quote" id="hero-scramble">
+                "CLI tools, automation engines &amp; bespoke Linux workflows."
+              </span>
             </div>
-          </div>
+          </aside>
         </div>
-      </section>
 
-      <section class="projects" id="projects">
-        <div class="section-head">
-          <div class="section-title-wrap">
-            <p class="eyebrow">03 / featured works</p>
-            <h2>Selected<br /><em>projects.</em></h2>
+        <!-- Architectural hairline & chapter bar -->
+        <div class="container hero-strip">
+          <div class="strip-item">
+            <span class="strip-label">FOCUS</span>
+            <span class="strip-value">Terminal AI · Web Scraping · Desktop Widgets</span>
           </div>
-          <p class="section-desc">A showcase of tools, automation engines, and platforms engineered from scratch.</p>
-        </div>
-
-        <div class="projects-grid">
-          <article class="project-card reveal custom-spotlight-card">
-            <div class="project-meta">
-              <span class="index">// 01</span>
-              <span class="project-type">Web Platform &amp; Automation</span>
-            </div>
-            <h3>ClientForge</h3>
-            <p>An intelligent client onboarding and headless automation portal built for streamlining B2B service workflows and multi-step pipeline delivery.</p>
-            <div class="tags">
-              <span>FastAPI</span>
-              <span>Python</span>
-              <span>Playwright</span>
-              <span>Async</span>
-            </div>
-            <div class="project-actions">
-              <a class="project-link" href="https://github.com/Dexorto1" target="_blank" rel="noreferrer">source code <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="project-card reveal custom-spotlight-card">
-            <div class="project-meta">
-              <span class="index">// 02</span>
-              <span class="project-type">Community &amp; Bot Engine</span>
-            </div>
-            <h3>Dex-Bot Ecosystem</h3>
-            <p>A modular, high-uptime Discord automation architecture featuring dynamic command routing, guild moderation, and asynchronous event telemetry.</p>
-            <div class="tags">
-              <span>Python</span>
-              <span>discord.py</span>
-              <span>SQLite</span>
-              <span>APIs</span>
-            </div>
-            <div class="project-actions">
-              <a class="project-link" href="https://github.com/Dexorto1" target="_blank" rel="noreferrer">source code <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="project-card reveal custom-spotlight-card">
-            <div class="project-meta">
-              <span class="index">// 03</span>
-              <span class="project-type">Developer CLI Tool</span>
-            </div>
-            <h3>SmartMock AI</h3>
-            <p>Command-line developer utility designed to synthesize production-like mock data schemas and instantaneous mock HTTP API endpoints for local testing.</p>
-            <div class="tags">
-              <span>CLI</span>
-              <span>Synthetic Data</span>
-              <span>Python</span>
-              <span>Pydantic</span>
-            </div>
-            <div class="project-actions">
-              <a class="project-link" href="https://github.com/Dexorto1" target="_blank" rel="noreferrer">source code <span>↗</span></a>
-            </div>
-          </article>
-
-          <article class="project-card reveal custom-spotlight-card">
-            <div class="project-meta">
-              <span class="index">// 04</span>
-              <span class="project-type">Security &amp; Cryptography</span>
-            </div>
-            <h3>Bit-Vault</h3>
-            <p>Zero-Knowledge password manager &amp; AES-256 encrypted file vault with 2FA TOTP &amp; breach audit.</p>
-            <div class="tags">
-              <span>Zero-Knowledge</span>
-              <span>AES-256</span>
-              <span>2FA TOTP</span>
-              <span>Breach Audit</span>
-              <span>Security</span>
-            </div>
-            <div class="project-actions">
-              <a class="project-link" href="https://github.com/Dexorto1" target="_blank" rel="noreferrer">source code <span>↗</span></a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="now">
-        <p class="eyebrow">04 / right now</p>
-        <div class="now-layout">
-          <h2>Still at the<br /><em>beginning.</em></h2>
-          <div>
-            <p>I like the feeling of not knowing something yet — and then figuring it out. This site is a small log of that journey.</p>
-            <!-- PASTE YOUR DISCORD INVITE, EMAIL, OR PROFILE LINK between the quotes below -->
-            <a class="pill" href="https://discord.com" target="_blank" rel="noreferrer">connect with me <span>↗</span></a>
+          <div class="strip-item">
+            <span class="strip-label">PORTFOLIO</span>
+            <a
+              class="strip-link"
+              href="https://dexorto1.github.io/dexorto/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              dexorto1.github.io/dexorto ↗
+            </a>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label">SCROLL</span>
+            <a class="strip-link" href="#projects">Archive 01 ↓</a>
           </div>
         </div>
       </section>
 
-      <section class="contact" id="contact">
-        <div class="contact-copy">
-          <p class="eyebrow">05 / contact</p>
-          <h2>Let’s build<br /><em>something.</em></h2>
-          <p>Have a project, an idea, or just want to connect? Send me a message.</p>
-          <!-- Replace hello@dexorto.dev with your email address -->
-          <div class="contact-links">
-            <a href="mailto:hello@dexorto.dev">hello@dexorto.dev <span>↗</span></a>
-            <a href="https://www.instagram.com/dexorto" target="_blank" rel="noreferrer">instagram <span>↗</span></a>
+      <!-- Projects Section -->
+      <section class="section projects" id="projects">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-title-wrap">
+              <p class="section-chapter">CHAPTER 01 // ARCHIVE</p>
+              <h2>Selected <em>Projects.</em></h2>
+            </div>
+            <p class="section-desc">
+              Production tools, desktop assistants, and native Linux widgets pulled directly from my
+              open-source work on GitHub.
+            </p>
+          </div>
+
+          <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+              All <span class="filter-count">06</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="ai" role="tab" aria-selected="false">
+              AI &amp; Automation <span class="filter-count">02</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="linux" role="tab" aria-selected="false">
+              Linux &amp; Desktop <span class="filter-count">02</span>
+            </button>
+            <button class="filter-btn" type="button" data-filter="tooling" role="tab" aria-selected="false">
+              Web &amp; Security <span class="filter-count">02</span>
+            </button>
+          </div>
+
+          <div class="projects-grid" id="projects-grid">
+            <!-- 01: Dexorto AI -->
+            <article class="project-card custom-spotlight-card reveal" data-category="ai" data-repo="dexorto-ai">
+              <div class="hud-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="card-top">
+                <div class="project-meta">
+                  <span class="index">PROJ // 01</span>
+                  <span class="project-type">AI &amp; Systems</span>
+                </div>
+                <h3>Dexorto AI</h3>
+                <p>
+                  Desktop AI voice companion and autonomous Linux assistant with continuous
+                  wake-word activation, multi-provider LLM fallback (Gemini, Groq, OpenRouter),
+                  live hardware telemetry, MCP JSON-RPC 2.0 tooling, and bilingual English/Hindi
+                  neural speech.
+                </p>
+              </div>
+              <div class="card-bottom">
+                <div class="tags">
+                  <span>Python</span>
+                  <span>Shell</span>
+                  <span>Gemini / Groq</span>
+                  <span>MCP</span>
+                </div>
+                <div class="project-actions">
+                  <span class="project-lang">Primary: Python</span>
+                  <a
+                    class="project-link"
+                    href="https://github.com/Dexorto1/dexorto-ai"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Repository <span class="arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02: ClientForge AI -->
+            <article class="project-card custom-spotlight-card reveal" data-category="ai" data-repo="scraper">
+              <div class="hud-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="card-top">
+                <div class="project-meta">
+                  <span class="index">PROJ // 02</span>
+                  <span class="project-type">Automation Engine</span>
+                </div>
+                <h3>ClientForge AI</h3>
+                <p>
+                  Self-hosted B2B lead prospecting and technical website audit platform. Crawls
+                  business endpoints, measures 3-second TTFB, SSL, mobile responsiveness, and SEO
+                  health (A–F grading), and compiles executive ReportLab PDF proposals.
+                </p>
+              </div>
+              <div class="card-bottom">
+                <div class="tags">
+                  <span>Python</span>
+                  <span>FastAPI</span>
+                  <span>Tailwind CSS</span>
+                  <span>ReportLab</span>
+                </div>
+                <div class="project-actions">
+                  <span class="project-lang">Primary: Python</span>
+                  <a
+                    class="project-link"
+                    href="https://github.com/Dexorto1/scraper"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Repository <span class="arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03: Seelen UI KDE Suite -->
+            <article class="project-card custom-spotlight-card reveal" data-category="linux" data-repo="seleen-ui-">
+              <div class="hud-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="card-top">
+                <div class="project-meta">
+                  <span class="index">PROJ // 03</span>
+                  <span class="project-type">KDE Plasma Suite</span>
+                </div>
+                <h3>Seelen UI KDE Widgets</h3>
+                <p>
+                  Curated collection of 12 native KDE Plasma 5 &amp; 6 desktop applets
+                  (<code>.plasmoid</code>) crafted in QtQuick/QML — including chrono dial clock,
+                  synced lyrics player, system telemetry HUD, network monitor, focus timer, and
+                  daily quest tracker.
+                </p>
+              </div>
+              <div class="card-bottom">
+                <div class="tags">
+                  <span>KDE Plasma</span>
+                  <span>QtQuick</span>
+                  <span>QML</span>
+                  <span>12 Plasmoids</span>
+                </div>
+                <div class="project-actions">
+                  <span class="project-lang">Desktop: Plasma 5/6</span>
+                  <a
+                    class="project-link"
+                    href="https://github.com/Dexorto1/seleen-ui-"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Repository <span class="arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04: minidex-lyrics -->
+            <article class="project-card custom-spotlight-card reveal" data-category="linux" data-repo="minidex-lyrics">
+              <div class="hud-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="card-top">
+                <div class="project-meta">
+                  <span class="index">PROJ // 04</span>
+                  <span class="project-type">Desktop Widget</span>
+                </div>
+                <h3>minidex-lyrics</h3>
+                <p>
+                  Lightweight KDE Plasma widget and standalone <code>plasmawindowed</code> music
+                  card compatible with Hyprland, Sway, and i3. Streams synchronized LRCLIB lyrics,
+                  supports timestamp click-seeking, and integrates universal MPRIS2 controls.
+                </p>
+              </div>
+              <div class="card-bottom">
+                <div class="tags">
+                  <span>QML</span>
+                  <span>Shell</span>
+                  <span>MPRIS2</span>
+                  <span>Hyprland</span>
+                </div>
+                <div class="project-actions">
+                  <span class="project-lang">Primary: QML</span>
+                  <a
+                    class="project-link"
+                    href="https://github.com/Dexorto1/minidex-lyrics"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Repository <span class="arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 05: Discord Server Cloner -->
+            <article class="project-card custom-spotlight-card reveal" data-category="tooling" data-repo="DISCORD-SERVER-CLONER">
+              <div class="hud-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="card-top">
+                <div class="project-meta">
+                  <span class="index">PROJ // 05</span>
+                  <span class="project-type">Bot Architecture</span>
+                </div>
+                <h3>Discord Server Cloner</h3>
+                <p>
+                  Server structure backup and migration utility written in JavaScript. Captures
+                  roles, permission hierarchies, categories, channels, and recent channel history,
+                  rebuilding layouts and replaying messages via webhooks.
+                </p>
+              </div>
+              <div class="card-bottom">
+                <div class="tags">
+                  <span>JavaScript</span>
+                  <span>Node.js</span>
+                  <span>Webhooks</span>
+                  <span>Backup CLI</span>
+                </div>
+                <div class="project-actions">
+                  <span class="project-lang">Primary: JavaScript</span>
+                  <a
+                    class="project-link"
+                    href="https://github.com/Dexorto1/DISCORD-SERVER-CLONER"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Repository <span class="arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 06: Bit-Vault -->
+            <article class="project-card custom-spotlight-card reveal" data-category="tooling">
+              <div class="hud-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="card-top">
+                <div class="project-meta">
+                  <span class="index">PROJ // 06</span>
+                  <span class="project-type">Security &amp; Crypto</span>
+                </div>
+                <h3>Bit-Vault</h3>
+                <p>
+                  Zero-knowledge encrypted personal vault and secret-storage architecture featured
+                  in my Dexorto ecosystem — built around AES-256 local encryption, 2FA TOTP
+                  authentication, and automated credential breach auditing.
+                </p>
+              </div>
+              <div class="card-bottom">
+                <div class="tags">
+                  <span>AES-256</span>
+                  <span>Zero-Knowledge</span>
+                  <span>2FA TOTP</span>
+                  <span>Security</span>
+                </div>
+                <div class="project-actions">
+                  <span class="project-lang">Dexorto Ecosystem</span>
+                  <a
+                    class="project-link"
+                    href="https://github.com/Dexorto1"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    GitHub Profile <span class="arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
-        <form class="contact-form" id="contact-form">
-          <label>Your name<input name="name" type="text" autocomplete="name" required maxlength="80" /></label>
-          <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
-          <label>Message<textarea name="message" required maxlength="2000" rows="5"></textarea></label>
-          <button type="submit">send message <span>↗</span></button>
-          <p class="form-status" id="form-status" aria-live="polite"></p>
-        </form>
+      </section>
+
+      <!-- Real-Time GitHub Activity & Contributions Section -->
+      <section class="section activity" id="activity">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-title-wrap">
+              <p class="section-chapter">CHAPTER 02 // TELEMETRY</p>
+              <h2>GitHub <em>Activity.</em></h2>
+            </div>
+            <p class="section-desc">
+              Live contribution matrix, commit streaks, and repository language breakdown fetched
+              in real time from <strong>@Dexorto1</strong>.
+            </p>
+          </div>
+
+          <div class="telemetry-metrics reveal">
+            <article class="metric-card custom-spotlight-card">
+              <span class="metric-label">CONTRIBUTIONS (12M)</span>
+              <span class="metric-value" id="gh-stat-total">—</span>
+            </article>
+            <article class="metric-card custom-spotlight-card">
+              <span class="metric-label">ACTIVE DAYS</span>
+              <span class="metric-value" id="gh-stat-active">—</span>
+            </article>
+            <article class="metric-card custom-spotlight-card">
+              <span class="metric-label">LONGEST STREAK</span>
+              <span class="metric-value" id="gh-stat-streak">—</span>
+            </article>
+            <article class="metric-card custom-spotlight-card">
+              <span class="metric-label">PEAK OUTPUT</span>
+              <span class="metric-value" id="gh-stat-peak">—</span>
+            </article>
+          </div>
+
+          <div class="heatmap-panel custom-spotlight-card reveal">
+            <div class="hud-corners" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="heatmap-head">
+              <span class="heatmap-title">CONTRIBUTION MATRIX // LAST 52 WEEKS</span>
+              <span class="heatmap-readout" id="gh-heatmap-readout">
+                Hover any cell to inspect daily activity
+              </span>
+            </div>
+
+            <div class="heatmap-scroll">
+              <div
+                class="heatmap-grid"
+                id="gh-heatmap-grid"
+                role="region"
+                aria-label="GitHub contribution heatmap"
+              ></div>
+            </div>
+
+            <div class="heatmap-footer">
+              <div class="langs-bar" id="gh-langs-bar" aria-label="Top repository languages"></div>
+              <div class="heatmap-legend" aria-label="Contribution intensity legend">
+                <span>Less</span>
+                <i class="heatmap-cell level-0"></i>
+                <i class="heatmap-cell level-1"></i>
+                <i class="heatmap-cell level-2"></i>
+                <i class="heatmap-cell level-3"></i>
+                <i class="heatmap-cell level-4"></i>
+                <span>More</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stack & Capabilities Section -->
+      <section class="section stack" id="stack">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-title-wrap">
+              <p class="section-chapter">CHAPTER 03 // ARSENAL</p>
+              <h2>Core <em>Stack.</em></h2>
+            </div>
+            <p class="section-desc">
+              Languages, frameworks, and Linux tooling I rely on to ship fast, low-overhead
+              software.
+            </p>
+          </div>
+
+          <div class="skills-grid">
+            <article class="skill-card custom-spotlight-card reveal">
+              <div class="hud-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <div class="skill-head">
+                  <span class="skill-index">01</span>
+                  <span class="skill-label">CORE LANGUAGES</span>
+                </div>
+                <h3>Languages</h3>
+                <p>
+                  Python as my primary engineering language, paired with C, C++, JavaScript, Bash,
+                  and QML for systems and UI development.
+                </p>
+              </div>
+              <div class="tags">
+                <span>Python</span>
+                <span>JavaScript</span>
+                <span>C++</span>
+                <span>C</span>
+                <span>Bash</span>
+                <span>QML</span>
+              </div>
+            </article>
+
+            <article class="skill-card custom-spotlight-card reveal">
+              <div class="hud-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <div class="skill-head">
+                  <span class="skill-index">02</span>
+                  <span class="skill-label">INTERFACES &amp; APIS</span>
+                </div>
+                <h3>Web &amp; Backend</h3>
+                <p>
+                  Asynchronous REST services, edge serverless workers, and responsive web
+                  frontends engineered for speed and clarity.
+                </p>
+              </div>
+              <div class="tags">
+                <span>FastAPI</span>
+                <span>React 19</span>
+                <span>Node.js</span>
+                <span>Cloudflare</span>
+                <span>SQLite</span>
+                <span>PostgreSQL</span>
+              </div>
+            </article>
+
+            <article class="skill-card custom-spotlight-card reveal">
+              <div class="hud-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <div class="skill-head">
+                  <span class="skill-index">03</span>
+                  <span class="skill-label">UNIX WORKFLOWS</span>
+                </div>
+                <h3>Systems &amp; Linux</h3>
+                <p>
+                  Daily-driven Linux environments, custom window manager ricing, declarative
+                  plasmoid widgets, and containerized dev tooling.
+                </p>
+              </div>
+              <div class="tags">
+                <span>Linux</span>
+                <span>Hyprland</span>
+                <span>KDE Plasma</span>
+                <span>LXQt</span>
+                <span>Docker</span>
+                <span>Neovim</span>
+              </div>
+            </article>
+
+            <article class="skill-card custom-spotlight-card reveal">
+              <div class="hud-corners" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div>
+                <div class="skill-head">
+                  <span class="skill-index">04</span>
+                  <span class="skill-label">APPLIED SYSTEMS</span>
+                </div>
+                <h3>AI &amp; Automation</h3>
+                <p>
+                  Multi-LLM orchestration, web scraping pipelines, terminal AI assistants, and
+                  real-time telemetry utilities.
+                </p>
+              </div>
+              <div class="tags">
+                <span>Terminal AI</span>
+                <span>Web Scraping</span>
+                <span>CLI Tooling</span>
+                <span>MCP / JSON-RPC</span>
+                <span>Discord Bots</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timeline Section -->
+      <section class="section journey" id="journey">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="section-title-wrap">
+              <p class="section-chapter">CHAPTER 04 // LOGBOOK</p>
+              <h2>The <em>Timeline.</em></h2>
+            </div>
+            <p class="section-desc">
+              From first lines of code to shipping full automation suites and custom desktop
+              ecosystems.
+            </p>
+          </div>
+
+          <div class="timeline">
+            <article class="moment reveal">
+              <div class="moment-year">
+                <span class="year">2024</span>
+                <span class="moment-phase">INIT</span>
+              </div>
+              <div class="moment-content">
+                <h3>The first spark.</h3>
+                <p>
+                  Started exploring software development, scripting fundamentals, and how systems
+                  work beneath the interface.
+                </p>
+              </div>
+              <div class="moment-tags">
+                <span>Coding</span>
+                <span>Algorithms</span>
+                <span>Foundations</span>
+              </div>
+            </article>
+
+            <article class="moment reveal">
+              <div class="moment-year">
+                <span class="year">2025</span>
+                <span class="moment-phase">OPEN SOURCE</span>
+              </div>
+              <div class="moment-content">
+                <h3>Entered Linux &amp; GitHub.</h3>
+                <p>
+                  Dived into Linux distributions, tiling compositors like Hyprland, and launched
+                  <strong>@Dexorto1</strong> on GitHub in December 2025 to build in the open.
+                </p>
+              </div>
+              <div class="moment-tags">
+                <span>Linux</span>
+                <span>Hyprland</span>
+                <span>GitHub</span>
+              </div>
+            </article>
+
+            <article class="moment reveal">
+              <div class="moment-year">
+                <span class="year">2026</span>
+                <span class="moment-phase">SHIPPING</span>
+              </div>
+              <div class="moment-content">
+                <h3>Automation, AI &amp; KDE Suites.</h3>
+                <p>
+                  Shipped <strong>ClientForge AI</strong>, <strong>Dexorto AI</strong>,
+                  <strong>minidex-lyrics</strong>, and the 12-widget <strong>Seelen UI</strong>
+                  plasmoid suite — turning daily workflows into open repositories.
+                </p>
+              </div>
+              <div class="moment-tags">
+                <span>Dexorto AI</span>
+                <span>ClientForge</span>
+                <span>KDE Plasma</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="section contact" id="contact">
+        <div class="container contact-grid">
+          <div class="contact-copy reveal">
+            <p class="section-chapter">CHAPTER 05 // TRANSMISSION</p>
+            <h2>Let’s build<br /><em>something.</em></h2>
+            <p class="contact-lead">
+              Have a project, automation idea, or collaboration in mind? Reach out directly or send
+              a transmission through the form.
+            </p>
+
+            <div class="contact-channels">
+              <a class="channel-row" href="mailto:contact@dexorto.com">
+                <span class="channel-key">EMAIL</span>
+                <span class="channel-val">contact@dexorto.com ↗</span>
+              </a>
+              <a
+                class="channel-row"
+                href="https://github.com/Dexorto1"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span class="channel-key">GITHUB</span>
+                <span class="channel-val">github.com/Dexorto1 ↗</span>
+              </a>
+              <a
+                class="channel-row"
+                href="https://www.instagram.com/dexorto"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span class="channel-key">INSTAGRAM</span>
+                <span class="channel-val">@dexorto ↗</span>
+              </a>
+              <a
+                class="channel-row"
+                href="https://dexorto1.github.io/dexorto/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span class="channel-key">WEB</span>
+                <span class="channel-val">dexorto1.github.io/dexorto ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form custom-spotlight-card reveal" id="contact-form">
+            <div class="hud-corners" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="form-header">
+              <span>DIRECT DISPATCH</span>
+              <span>ENCRYPTED // HTTPS</span>
+            </div>
+
+            <label class="field">
+              <span>Your name</span>
+              <input name="name" type="text" autocomplete="name" placeholder="Jane Doe" required maxlength="80" />
+            </label>
+
+            <label class="field">
+              <span>Your email</span>
+              <input
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@domain.com"
+                required
+                maxlength="120"
+              />
+            </label>
+
+            <label class="field">
+              <span>Message</span>
+              <textarea
+                name="message"
+                placeholder="Tell me about your project or idea..."
+                required
+                maxlength="2000"
+                rows="4"
+              ></textarea>
+            </label>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">
+                <span>Send Message</span>
+                <span class="btn-arrow">↗</span>
+              </button>
+              <p class="form-status" id="form-status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
       </section>
     </main>
 
-    <footer>
-      <a class="brand" href="#top">dexorto<span>_</span></a>
-      <p>© <span id="current-year"></span> Neel Upadhyay</p>
-      <p>made with curiosity ✦</p>
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">dexorto</span>
+        </a>
+        <p class="footer-meta">© <span id="current-year"></span> Neel Upadhyay — Built in black, white &amp; forest green.</p>
+        <a
+          class="footer-link"
+          href="https://github.com/Dexorto1"
+          target="_blank"
+          rel="noreferrer"
+        >
+          @Dexorto1 ↗
+        </a>
+      </div>
     </footer>
+
+    <script>
+      window.setTimeout(() => {
+        if (!document.body.classList.contains('is-ready')) {
+          document.body.classList.remove('is-loading');
+          document.body.classList.add('is-ready');
+          const c = document.getElementById('intro-curtain');
+          if (c) c.style.display = 'none';
+          document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+        }
+      }, 1200);
+    </script>
     <script type="module" src="script.js"></script>
   </body>
 </html>
