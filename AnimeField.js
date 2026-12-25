@@ -1,6 +1,7 @@
 /**
- * AnimeField: Drifting monochrome & dark-forest-green botanical petals and crisp katana-like hairlines.
- * Gives an atmospheric Makoto Shinkai / editorial anime drift without neon glow.
+ * AnimeField: Delicate drifting notched sakura blossom petals across both
+ * dusty sakura-rose and crisp white editorial bands.
+ * Exposes setPaused(bool) and destroy().
  */
 export function initAnimeField(canvas) {
   if (!canvas) return null;
@@ -12,13 +13,15 @@ export function initAnimeField(canvas) {
   let width = 0;
   let height = 0;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let paused = false;
 
   const pointer = { x: -9999, y: -9999, active: false };
 
-  const palette = [
-    'rgba(36, 89, 64, 0.42)',   // deep pine green
-    'rgba(92, 148, 118, 0.28)', // muted botanical sage
-    'rgba(245, 247, 245, 0.22)' // crisp off-white ink
+  // Balanced fills + subtle edge strokes so petals read gracefully on #dbaeb3 AND #ffffff
+  const petalStyles = [
+    { fill: 'rgba(255, 245, 247, 0.78)', stroke: 'rgba(184, 74, 104, 0.30)' },
+    { fill: 'rgba(246, 210, 218, 0.68)', stroke: 'rgba(140, 45, 69, 0.22)' },
+    { fill: 'rgba(224, 154, 167, 0.42)', stroke: 'rgba(127, 36, 59, 0.18)' }
   ];
 
   const resize = () => {
@@ -41,59 +44,64 @@ export function initAnimeField(canvas) {
 
   window.addEventListener('mousemove', onMouseMove, { passive: true });
 
-  const petalCount = Math.min(28, Math.max(14, Math.floor(width / 55)));
+  const petalCount = Math.min(26, Math.max(12, Math.floor(width / 60)));
   const petals = Array.from({ length: petalCount }, () => createPetal(true));
 
   function createPetal(randomY = false) {
+    const style = petalStyles[Math.floor(Math.random() * petalStyles.length)];
     return {
-      x: Math.random() * width,
-      y: randomY ? Math.random() * height : -24 - Math.random() * 80,
-      size: 4 + Math.random() * 7,
-      speedY: 0.35 + Math.random() * 0.65,
-      speedX: -0.25 - Math.random() * 0.45,
-      swayAmp: 0.25 + Math.random() * 0.45,
+      x: Math.random() * (width + 120),
+      y: randomY ? Math.random() * height : -20 - Math.random() * 90,
+      size: 5 + Math.random() * 6.5,
+      speedY: 0.32 + Math.random() * 0.58,
+      speedX: -0.22 - Math.random() * 0.42,
+      swayAmp: 0.28 + Math.random() * 0.45,
       swayPhase: Math.random() * Math.PI * 2,
       spin: Math.random() * Math.PI * 2,
-      spinSpeed: (Math.random() - 0.5) * 0.025,
+      spinSpeed: (Math.random() - 0.5) * 0.022,
       tumblePhase: Math.random() * Math.PI * 2,
-      tumbleSpeed: 0.02 + Math.random() * 0.025,
-      color: palette[Math.floor(Math.random() * palette.length)],
-      kind: Math.random() > 0.35 ? 'petal' : 'shard'
+      tumbleSpeed: 0.016 + Math.random() * 0.022,
+      fill: style.fill,
+      stroke: style.stroke
     };
   }
 
-  // Subtle diagonal anime speed-streak lines
-  const streaks = Array.from({ length: 5 }, (_, i) => ({
-    x: (width / 5) * i + Math.random() * 120,
-    y: Math.random() * height,
-    len: 70 + Math.random() * 110,
-    speed: 1.4 + Math.random() * 1.1,
-    alpha: 0.04 + Math.random() * 0.05
-  }));
+  function drawSakuraPetal(size) {
+    // Classic single sakura petal with subtle tip cleft notch
+    ctx.beginPath();
+    ctx.moveTo(0, size * 0.92);
+    ctx.bezierCurveTo(
+      size * 0.78,
+      size * 0.42,
+      size * 0.76,
+      -size * 0.48,
+      size * 0.22,
+      -size * 0.9
+    );
+    ctx.lineTo(0, -size * 0.62);
+    ctx.lineTo(-size * 0.22, -size * 0.9);
+    ctx.bezierCurveTo(
+      -size * 0.76,
+      -size * 0.48,
+      -size * 0.78,
+      size * 0.42,
+      0,
+      size * 0.92
+    );
+    ctx.closePath();
+  }
 
   let rafId = null;
 
   const draw = (time) => {
+    if (paused) {
+      rafId = null;
+      return;
+    }
     rafId = requestAnimationFrame(draw);
     ctx.clearRect(0, 0, width, height);
 
-    // Draw subtle diagonal motion streaks
-    ctx.lineWidth = 1;
-    for (const s of streaks) {
-      s.x -= s.speed * 0.6;
-      s.y += s.speed;
-      if (s.y - s.len > height || s.x + s.len < 0) {
-        s.x = Math.random() * (width + 200);
-        s.y = -s.len;
-      }
-      ctx.strokeStyle = `rgba(92, 148, 118, ${s.alpha})`;
-      ctx.beginPath();
-      ctx.moveTo(s.x, s.y);
-      ctx.lineTo(s.x + s.len * 0.55, s.y - s.len);
-      ctx.stroke();
-    }
-
-    // Draw drifting botanical petals & geometric shards
+    ctx.lineWidth = 0.75;
     for (let i = 0; i < petals.length; i++) {
       const p = petals[i];
       p.y += p.speedY;
@@ -101,19 +109,19 @@ export function initAnimeField(canvas) {
       p.spin += p.spinSpeed;
       p.tumblePhase += p.tumbleSpeed;
 
-      // Gentle cursor wind deflection
+      // Gentle breeze push away from cursor
       if (pointer.active) {
         const dx = p.x - pointer.x;
         const dy = p.y - pointer.y;
         const dist = Math.hypot(dx, dy);
-        if (dist > 1 && dist < 130) {
-          const force = (1 - dist / 130) * 1.15;
+        if (dist > 1 && dist < 120) {
+          const force = (1 - dist / 120) * 1.0;
           p.x += (dx / dist) * force;
-          p.y += (dy / dist) * force * 0.5;
+          p.y += (dy / dist) * force * 0.45;
         }
       }
 
-      if (p.y > height + 30 || p.x < -40) {
+      if (p.y > height + 32 || p.x < -48) {
         petals[i] = createPetal(false);
         continue;
       }
@@ -121,25 +129,12 @@ export function initAnimeField(canvas) {
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.spin);
-      ctx.scale(Math.cos(p.tumblePhase), 1);
-      ctx.fillStyle = p.color;
-
-      if (p.kind === 'petal') {
-        ctx.beginPath();
-        ctx.moveTo(0, -p.size);
-        ctx.quadraticCurveTo(p.size * 0.72, -p.size * 0.15, 0, p.size);
-        ctx.quadraticCurveTo(-p.size * 0.72, -p.size * 0.15, 0, -p.size);
-        ctx.fill();
-      } else {
-        ctx.beginPath();
-        ctx.moveTo(0, -p.size * 0.85);
-        ctx.lineTo(p.size * 0.5, 0);
-        ctx.lineTo(0, p.size * 0.85);
-        ctx.lineTo(-p.size * 0.5, 0);
-        ctx.closePath();
-        ctx.fill();
-      }
-
+      ctx.scale(Math.cos(p.tumblePhase) * 0.75 + 0.25 * Math.sign(Math.cos(p.tumblePhase) || 1), 1);
+      drawSakuraPetal(p.size);
+      ctx.fillStyle = p.fill;
+      ctx.fill();
+      ctx.strokeStyle = p.stroke;
+      ctx.stroke();
       ctx.restore();
     }
   };
@@ -147,8 +142,20 @@ export function initAnimeField(canvas) {
   rafId = requestAnimationFrame(draw);
 
   return {
+    setPaused: (nextPaused) => {
+      paused = Boolean(nextPaused);
+      if (paused) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+        ctx.clearRect(0, 0, width, height);
+      } else if (rafId === null) {
+        rafId = requestAnimationFrame(draw);
+      }
+    },
     destroy: () => {
-      cancelAnimationFrame(rafId);
+      if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMouseMove);
     }

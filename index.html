@@ -5,31 +5,173 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Neel Upadhyay (dexorto) — Python developer, automation engineer, and Linux workflow builder. Portfolio and projects from GitHub @Dexorto1."
+      content="Neel Upadhyay (dexorto) — Python developer, automation engineer, and Linux workflow builder. Sakura editorial portfolio and live GitHub telemetry for @Dexorto1."
     />
+    <meta name="theme-color" content="#dbaeb3" />
     <title>dexorto — Neel Upadhyay</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23060807'/%3E%3Crect x='11' y='11' width='10' height='10' transform='rotate(45 16 16)' fill='%23245940' stroke='%23f5f7f5' stroke-width='1.5'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23dbaeb3'/%3E%3Cg transform='translate(16 16)' fill='%23ffffff' stroke='%230f0d0e' stroke-width='1.1'%3E%3Cpath d='M0-10C3.4-8.5 3.6-3.2 0-1.5-3.6-3.2-3.4-8.5 0-10Z'/%3E%3Cpath d='M0-10C3.4-8.5 3.6-3.2 0-1.5-3.6-3.2-3.4-8.5 0-10Z' transform='rotate(72)'/%3E%3Cpath d='M0-10C3.4-8.5 3.6-3.2 0-1.5-3.6-3.2-3.4-8.5 0-10Z' transform='rotate(144)'/%3E%3Cpath d='M0-10C3.4-8.5 3.6-3.2 0-1.5-3.6-3.2-3.4-8.5 0-10Z' transform='rotate(216)'/%3E%3Cpath d='M0-10C3.4-8.5 3.6-3.2 0-1.5-3.6-3.2-3.4-8.5 0-10Z' transform='rotate(288)'/%3E%3Ccircle r='2.1' fill='%238c2d45' stroke='none'/%3E%3C/g%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="is-loading">
-    <!-- Anime Opening Shutter Curtain -->
+    <!-- Sakura Tree Opening Animation (transitions slowly into the page over 1.5s) -->
     <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
-      <div class="curtain-panel curtain-top"></div>
-      <div class="curtain-panel curtain-bottom"></div>
-      <div class="curtain-emblem">
-        <span class="curtain-code">SYS // INIT</span>
-        <span class="curtain-title">DEXORTO</span>
-        <span class="curtain-line"></span>
+      <div class="sakura-intro-scene">
+        <div class="sakura-sun-halo"></div>
+
+        <!-- Drifting intro blossom petals -->
+        <div class="intro-petals">
+          <span class="ip ip-1"></span>
+          <span class="ip ip-2"></span>
+          <span class="ip ip-3"></span>
+          <span class="ip ip-4"></span>
+          <span class="ip ip-5"></span>
+          <span class="ip ip-6"></span>
+          <span class="ip ip-7"></span>
+          <span class="ip ip-8"></span>
+          <span class="ip ip-9"></span>
+          <span class="ip ip-10"></span>
+        </div>
+
+        <!-- Graceful Layered Sumi-Ink & Blossom Sakura Tree -->
+        <svg class="sakura-tree-svg" viewBox="0 0 800 540" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">
+          <defs>
+            <radialGradient id="haloGrad" cx="50%" cy="46%" r="50%">
+              <stop offset="0%" stop-color="#fff8fa" stop-opacity="0.92" />
+              <stop offset="65%" stop-color="#f5dde2" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#dbaeb3" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#cfa0a6" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#dbaeb3" stop-opacity="0" />
+            </linearGradient>
+            <g id="blossom-five">
+              <path d="M0-11C4.1-9.2 4.3-3.4 0-1.4-4.3-3.4-4.1-9.2 0-11Z" />
+              <path d="M0-11C4.1-9.2 4.3-3.4 0-1.4-4.3-3.4-4.1-9.2 0-11Z" transform="rotate(72)" />
+              <path d="M0-11C4.1-9.2 4.3-3.4 0-1.4-4.3-3.4-4.1-9.2 0-11Z" transform="rotate(144)" />
+              <path d="M0-11C4.1-9.2 4.3-3.4 0-1.4-4.3-3.4-4.1-9.2 0-11Z" transform="rotate(216)" />
+              <path d="M0-11C4.1-9.2 4.3-3.4 0-1.4-4.3-3.4-4.1-9.2 0-11Z" transform="rotate(288)" />
+              <circle r="2.2" fill="#7f243b" />
+            </g>
+          </defs>
+
+          <!-- Soft sun halo behind canopy -->
+          <circle cx="400" cy="240" r="220" fill="url(#haloGrad)" />
+
+          <!-- Misty base hill -->
+          <path d="M0 510 Q210 470 400 492 T800 500 L800 540 L0 540 Z" fill="url(#groundGrad)" />
+
+          <!-- Organic sumi-ink trunk & reaching boughs -->
+          <g class="tree-trunk-group">
+            <path
+              d="M342 520 C358 475 368 430 374 378 C378 342 362 308 326 278 C292 250 252 246 210 242 C246 232 288 228 328 250 C306 214 272 192 232 180 C272 182 316 198 352 236 C362 204 358 170 344 136 C364 162 378 196 382 234 C394 198 416 164 446 136 C428 172 414 206 408 240 C446 206 492 184 548 178 C504 196 462 222 432 258 C478 240 536 236 602 252 C536 254 480 266 436 292 C412 318 408 354 416 392 C426 436 446 478 476 520 C442 512 418 500 398 478 C382 500 364 512 342 520 Z"
+              fill="#24191c"
+            />
+            <!-- Secondary fine ink twigs -->
+            <path d="M242 242 C202 222 172 214 140 218" stroke="#24191c" stroke-width="5" stroke-linecap="round" />
+            <path d="M210 242 C182 260 164 268 148 270" stroke="#24191c" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M276 194 C244 164 218 144 192 138" stroke="#24191c" stroke-width="4" stroke-linecap="round" />
+            <path d="M352 162 C336 126 328 104 316 90" stroke="#24191c" stroke-width="4" stroke-linecap="round" />
+            <path d="M430 156 C452 122 468 102 486 92" stroke="#24191c" stroke-width="4" stroke-linecap="round" />
+            <path d="M518 186 C556 160 584 146 616 146" stroke="#24191c" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M560 246 C606 238 638 242 666 254" stroke="#24191c" stroke-width="4" stroke-linecap="round" />
+            <path d="M498 264 C542 276 576 292 602 314" stroke="#24191c" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Subtle bark highlight stroke -->
+            <path d="M388 468 C392 422 394 374 396 318 C398 282 408 258 430 236" stroke="#473339" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+          </g>
+
+          <!-- Layer 1: Deep Dusty Rose Shadow Canopy -->
+          <g class="bloom-layer bloom-l1" fill="#c76f84">
+            <circle cx="195" cy="215" r="54" />
+            <circle cx="268" cy="176" r="64" />
+            <circle cx="352" cy="134" r="70" />
+            <circle cx="446" cy="138" r="68" />
+            <circle cx="536" cy="176" r="64" />
+            <circle cx="606" cy="232" r="58" />
+            <circle cx="546" cy="268" r="46" />
+            <circle cx="250" cy="248" r="44" />
+          </g>
+
+          <!-- Layer 2: Mid Sakura Pink Canopy -->
+          <g class="bloom-layer bloom-l2" fill="#e198a8">
+            <circle cx="170" cy="222" r="40" />
+            <circle cx="228" cy="186" r="52" />
+            <circle cx="312" cy="132" r="58" />
+            <circle cx="404" cy="112" r="64" />
+            <circle cx="496" cy="136" r="56" />
+            <circle cx="578" cy="196" r="50" />
+            <circle cx="642" cy="246" r="40" />
+            <circle cx="332" cy="204" r="50" />
+            <circle cx="472" cy="212" r="48" />
+            <circle cx="566" cy="272" r="36" />
+            <circle cx="198" cy="264" r="32" />
+          </g>
+
+          <!-- Layer 3: Soft Blush Crown -->
+          <g class="bloom-layer bloom-l3" fill="#f1c6cf">
+            <circle cx="204" cy="176" r="36" />
+            <circle cx="286" cy="118" r="46" />
+            <circle cx="378" cy="96" r="52" />
+            <circle cx="468" cy="108" r="46" />
+            <circle cx="552" cy="158" r="42" />
+            <circle cx="622" cy="214" r="36" />
+            <circle cx="272" cy="216" r="34" />
+            <circle cx="426" cy="176" r="42" />
+            <circle cx="520" cy="232" r="34" />
+            <circle cx="156" cy="242" r="24" />
+          </g>
+
+          <!-- Layer 4: Sunlit White Blossom Highlights -->
+          <g class="bloom-layer bloom-l4" fill="#fff5f7">
+            <circle cx="264" cy="108" r="26" />
+            <circle cx="352" cy="84" r="34" />
+            <circle cx="440" cy="92" r="30" />
+            <circle cx="522" cy="134" r="26" />
+            <circle cx="318" cy="152" r="22" />
+            <circle cx="408" cy="138" r="24" />
+            <circle cx="584" cy="184" r="22" />
+            <circle cx="212" cy="162" r="20" />
+            <circle cx="648" cy="230" r="16" />
+          </g>
+
+          <!-- Crisp Individual 5-Petal Sakura Blossoms -->
+          <g class="bloom-layer bloom-accents" fill="#fff6f8">
+            <use href="#blossom-five" transform="translate(148 214) scale(1.05) rotate(12)" />
+            <use href="#blossom-five" transform="translate(226 142) scale(0.9) rotate(40)" />
+            <use href="#blossom-five" transform="translate(312 88) scale(1.15) rotate(18)" />
+            <use href="#blossom-five" transform="translate(418 74) scale(1.05) rotate(56)" />
+            <use href="#blossom-five" transform="translate(508 112) scale(1.1) rotate(24)" />
+            <use href="#blossom-five" transform="translate(596 158) scale(0.95) rotate(8)" />
+            <use href="#blossom-five" transform="translate(662 218) scale(1.0) rotate(32)" />
+            <use href="#blossom-five" transform="translate(568 296) scale(0.85) rotate(48)" />
+            <use href="#blossom-five" transform="translate(216 286) scale(0.85) rotate(20)" />
+            <use href="#blossom-five" transform="translate(362 184) scale(0.9) rotate(64)" />
+            <use href="#blossom-five" transform="translate(486 204) scale(0.88) rotate(14)" />
+            <!-- Free-floating blossoms drifting rightward -->
+            <use href="#blossom-five" transform="translate(694 274) scale(0.68) rotate(26)" />
+            <use href="#blossom-five" transform="translate(636 334) scale(0.62) rotate(52)" />
+            <use href="#blossom-five" transform="translate(132 292) scale(0.65) rotate(38)" />
+          </g>
+        </svg>
+
+        <!-- Minimal Editorial Wordmark Below Tree -->
+        <div class="curtain-emblem">
+          <div class="curtain-title-row">
+            <span class="curtain-stamp">桜</span>
+            <span class="curtain-title">DEXORTO</span>
+          </div>
+          <span class="curtain-line"></span>
+          <span class="curtain-code">PORTFOLIO // @DEXORTO1</span>
+        </div>
       </div>
     </div>
 
@@ -38,70 +180,77 @@
       <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
     </div>
 
-    <!-- Ambient Anime Petal / Geometric Field & Subtle Grain -->
+    <!-- Ambient Sakura Petal Field & Subtle Bokeh Dust -->
     <canvas id="anime-canvas" class="anime-canvas" aria-hidden="true"></canvas>
     <div id="particles-bg" class="particles-bg" aria-hidden="true"></div>
     <div class="noise" aria-hidden="true"></div>
 
-    <!-- Custom Refined Animatic Cursor Objects -->
+    <!-- Custom Sakura Ink Reticle Cursor (Desktop Fine Pointer) -->
     <div id="cursor-ambient-bg" class="cursor-ambient-bg" aria-hidden="true"></div>
     <canvas id="cursor-trail-canvas" class="cursor-trail-canvas" aria-hidden="true"></canvas>
     <div id="cursor-ring" class="cursor-ring" aria-hidden="true">
-      <svg class="cursor-svg" viewBox="0 0 60 60" width="60" height="60" fill="none">
-        <!-- Outer segmented animatic brackets -->
+      <svg class="cursor-svg" viewBox="0 0 60 60" width="52" height="52" fill="none">
         <g class="cursor-brackets">
-          <path d="M12 20V12H20" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
-          <path d="M40 12H48V20" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
-          <path d="M48 40V48H40" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
-          <path d="M20 48H12V40" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+          <path d="M13 21V13H21" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+          <path d="M39 13H47V21" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+          <path d="M47 39V47H39" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
+          <path d="M21 47H13V39" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" />
         </g>
-        <!-- Inner orbital dashed ring -->
         <circle
           class="cursor-orbit"
           cx="30"
           cy="30"
-          r="17"
+          r="16"
           stroke="currentColor"
           stroke-width="1"
-          stroke-dasharray="4 5"
+          stroke-dasharray="3.5 5"
         />
-        <!-- Cardinal precision ticks -->
-        <g class="cursor-ticks">
-          <line x1="30" y1="5" x2="30" y2="9" stroke="currentColor" stroke-width="1.2" />
-          <line x1="30" y1="51" x2="30" y2="55" stroke="currentColor" stroke-width="1.2" />
-          <line x1="5" y1="30" x2="9" y2="30" stroke="currentColor" stroke-width="1.2" />
-          <line x1="51" y1="30" x2="55" y2="30" stroke="currentColor" stroke-width="1.2" />
-        </g>
       </svg>
     </div>
     <div id="cursor-dot" class="cursor-dot" aria-hidden="true">
       <svg class="cursor-core-svg" viewBox="0 0 20 20" width="16" height="16" fill="none">
         <path
-          d="M10 1.5L12.3 7.7L18.5 10L12.3 12.3L10 18.5L7.7 12.3L1.5 10L7.7 7.7L10 1.5Z"
-          fill="#060807"
-          stroke="#f5f7f5"
-          stroke-width="1.2"
+          d="M10 1.8L12.1 7.9L18.2 10L12.1 12.1L10 18.2L7.9 12.1L1.8 10L7.9 7.9L10 1.8Z"
+          fill="#0f0d0e"
+          stroke="#ffffff"
+          stroke-width="1.3"
         />
-        <circle cx="10" cy="10" r="1.8" fill="#5c9476" />
+        <circle cx="10" cy="10" r="1.9" fill="#dbaeb3" />
       </svg>
     </div>
 
-    <!-- Top Navigation -->
+    <!-- Sticky Sakura Editorial Header (mirrors reference.avif + reference2.avif scrolled tabs) -->
     <header class="site-header" id="site-header">
       <div class="header-inner">
-        <a class="brand" href="#top" aria-label="dexorto home">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-text">dexorto</span>
-          <span class="brand-tag">//01</span>
-        </a>
+        <div class="header-left">
+          <a class="brand" href="#top" aria-label="dexorto home">
+            <svg class="brand-blossom" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <g transform="translate(12 12)" fill="#8c2d45">
+                <path d="M0-9C2.8-7.4 3.2-3 0-1.2-3.2-3-2.8-7.4 0-9Z" />
+                <path d="M0-9C2.8-7.4 3.2-3 0-1.2-3.2-3-2.8-7.4 0-9Z" transform="rotate(72)" />
+                <path d="M0-9C2.8-7.4 3.2-3 0-1.2-3.2-3-2.8-7.4 0-9Z" transform="rotate(144)" />
+                <path d="M0-9C2.8-7.4 3.2-3 0-1.2-3.2-3-2.8-7.4 0-9Z" transform="rotate(216)" />
+                <path d="M0-9C2.8-7.4 3.2-3 0-1.2-3.2-3-2.8-7.4 0-9Z" transform="rotate(288)" />
+                <circle r="1.8" fill="#ffffff" />
+              </g>
+            </svg>
+            <span class="brand-text">DEXORTO</span>
+          </a>
 
-        <nav class="site-nav" aria-label="Primary navigation">
-          <a class="nav-link" href="#projects">Projects</a>
-          <a class="nav-link" href="#activity">Activity</a>
-          <a class="nav-link" href="#stack">Stack</a>
-          <a class="nav-link" href="#journey">Timeline</a>
-          <a class="nav-link" href="#contact">Contact</a>
-        </nav>
+          <a class="header-context" href="#top" aria-label="Back to top">
+            <span>dexorto — Neel</span>
+            <span aria-hidden="true">↑</span>
+          </a>
+
+          <nav class="site-nav" aria-label="Primary navigation">
+            <a class="nav-link" href="#projects">Projects</a>
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#activity">Activity</a>
+            <a class="nav-link" href="#stack">Stack</a>
+            <a class="nav-link" href="#journey">Timeline</a>
+            <a class="nav-link" href="#contact">Contact</a>
+          </nav>
+        </div>
 
         <div class="header-actions">
           <a
@@ -110,9 +259,26 @@
             target="_blank"
             rel="noreferrer"
           >
-            <span>@Dexorto1</span>
-            <span class="arrow">↗</span>
+            @Dexorto1
           </a>
+
+          <form class="header-search" id="header-search-form" role="search" aria-label="Search projects">
+            <input
+              type="search"
+              id="project-search"
+              class="search-input"
+              placeholder="Search projects &amp; stack"
+              autocomplete="off"
+              aria-label="Search projects and stack"
+            />
+            <button type="submit" class="search-submit" aria-label="Search">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="9" cy="9" r="5.75" />
+                <path d="M13.5 13.5L17.2 17.2" stroke-linecap="square" />
+              </svg>
+            </button>
+          </form>
+
           <button
             class="menu-toggle"
             id="menu-toggle"
@@ -129,12 +295,13 @@
 
       <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
         <a class="mobile-nav-link" href="#projects">01 / Projects</a>
-        <a class="mobile-nav-link" href="#activity">02 / Activity</a>
-        <a class="mobile-nav-link" href="#stack">03 / Stack</a>
-        <a class="mobile-nav-link" href="#journey">04 / Timeline</a>
-        <a class="mobile-nav-link" href="#contact">05 / Contact</a>
+        <a class="mobile-nav-link" href="#about">02 / About</a>
+        <a class="mobile-nav-link" href="#activity">03 / Activity</a>
+        <a class="mobile-nav-link" href="#stack">04 / Stack</a>
+        <a class="mobile-nav-link" href="#journey">05 / Timeline</a>
+        <a class="mobile-nav-link" href="#contact">06 / Contact</a>
         <a
-          class="mobile-nav-link"
+          class="mobile-nav-link mobile-nav-accent"
           href="https://github.com/Dexorto1"
           target="_blank"
           rel="noreferrer"
@@ -145,34 +312,73 @@
     </header>
 
     <main id="top">
-      <!-- Hero Section -->
-      <section class="hero">
-        <div class="container hero-grid">
+      <!-- Band 1: Full-Bleed Sakura Editorial Hero (mirrors reference.avif) -->
+      <section class="hero" aria-label="Developer introduction">
+        <div class="container hero-stage">
+          <!-- Left micro-metric column (mirrors lightning + 12 in reference.avif) -->
+          <div class="hero-micro-col anime-slice" style="--delay: 0.08s" aria-label="GitHub stars highlight">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 2.5L14.9 8.6L21.5 9.5L16.7 14.1L17.9 20.6L12 17.4L6.1 20.6L7.3 14.1L2.5 9.5L9.1 8.6L12 2.5Z" />
+            </svg>
+            <span class="hero-micro-value" id="gh-hero-stars">10</span>
+            <span class="hero-micro-label">REPOS</span>
+          </div>
+
+          <!-- Square Framed Avatar Cover (mirrors album art square in reference.avif) -->
+          <div class="hero-artwork-wrap anime-panel" style="--delay: 0.14s">
+            <div class="hero-artwork">
+              <img
+                id="gh-avatar"
+                src="https://avatars.githubusercontent.com/u/250877741?v=4"
+                alt="Dexorto1 GitHub portrait"
+                width="260"
+                height="260"
+                loading="eager"
+              />
+              <span class="artwork-seal" aria-hidden="true">桜</span>
+            </div>
+          </div>
+
+          <!-- Editorial Title & Credits Column (mirrors title/artist/credits in reference.avif) -->
           <div class="hero-copy">
-            <div class="eyebrow-row anime-slice" style="--delay: 0.1s">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span class="eyebrow">NEEL UPADHYAY &nbsp;/&nbsp; GITHUB: DEXORTO1</span>
+            <h1 class="hero-title anime-slice" style="--delay: 0.16s">Neel Upadhyay</h1>
+            <a
+              class="hero-artist-link anime-slice"
+              style="--delay: 0.22s"
+              href="https://github.com/Dexorto1"
+              target="_blank"
+              rel="noreferrer"
+            >
+              dexorto · @Dexorto1
+            </a>
+
+            <div class="hero-credits anime-slice" style="--delay: 0.28s">
+              <p class="credit-label">Focus</p>
+              <p class="credit-value">
+                <a href="#projects" data-quick-filter="ai">Python &amp; FastAPI</a>,
+                <a href="#projects" data-quick-filter="ai">Terminal AI</a> &amp;
+                <a href="#projects" data-quick-filter="linux">Hyprland / KDE Plasma</a>
+              </p>
             </div>
 
-            <h1 class="hero-title anime-slice" style="--delay: 0.22s">
-              <span class="title-line">Precision</span>
-              <span class="title-line">Automation &amp;</span>
-              <span class="title-line accent-italic">Linux Craft.</span>
-            </h1>
+            <div class="hero-credits anime-slice" style="--delay: 0.34s">
+              <p class="credit-label">Featured Archive</p>
+              <p class="credit-value">
+                <a class="credit-jump" href="#projects">Selected Projects ↓</a>
+              </p>
+            </div>
 
-            <p class="hero-intro anime-slice" style="--delay: 0.35s">
-              I’m <strong>Neel Upadhyay</strong> (<strong>dexorto</strong>) — Python developer and
-              automation engineer crafting CLI tooling, intelligent desktop assistants, and custom
-              Hyprland &amp; KDE Plasma workflows.
+            <p class="hero-quote anime-slice" style="--delay: 0.4s" id="hero-scramble">
+              "CLI tools, automation engines &amp; bespoke Linux workflows."
             </p>
 
-            <div class="hero-cta-row anime-slice" style="--delay: 0.48s">
-              <a class="btn btn-primary" href="#projects">
+            <div class="hero-cta-row anime-slice" style="--delay: 0.46s">
+              <a class="btn btn-ink" href="#projects">
                 <span>Explore Projects</span>
                 <span class="btn-arrow">↓</span>
               </a>
               <a
-                class="btn btn-outline"
+                class="btn btn-paper"
                 href="https://github.com/Dexorto1"
                 target="_blank"
                 rel="noreferrer"
@@ -181,136 +387,116 @@
                 <span class="btn-arrow">↗</span>
               </a>
             </div>
-          </div>
 
-          <!-- Anime Editorial HUD / Dossier Card -->
-          <aside class="hero-dossier anime-panel" style="--delay: 0.35s" aria-label="Developer profile dossier">
-            <div class="hud-corners" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-            <div class="dossier-head">
-              <span class="dossier-id">FILE // DEX-01</span>
-              <span class="dossier-badge" id="gh-sync-badge">SYNCING...</span>
-            </div>
-
-            <div class="dossier-identity">
-              <div class="dossier-avatar-ring">
-                <img
-                  id="gh-avatar"
-                  src="https://avatars.githubusercontent.com/u/250877741?v=4"
-                  alt="Dexorto1 GitHub avatar"
-                  width="64"
-                  height="64"
-                  loading="eager"
-                />
-              </div>
-              <div>
-                <p class="dossier-name">Neel Upadhyay</p>
-                <p class="dossier-handle">github.com/Dexorto1</p>
-              </div>
-            </div>
-
-            <dl class="dossier-specs">
-              <div class="spec-row">
-                <dt>Primary</dt>
-                <dd>Python &amp; FastAPI</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Repositories</dt>
-                <dd id="gh-repos">9 Public Repositories</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Contributions</dt>
-                <dd id="gh-contrib-total">Loading live...</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Network</dt>
-                <dd id="gh-network">Syncing GitHub...</dd>
-              </div>
-              <div class="spec-row">
-                <dt>Stars</dt>
-                <dd id="gh-stars">Syncing...</dd>
-              </div>
-            </dl>
-
-            <div class="dossier-footer">
-              <span class="dossier-quote" id="hero-scramble">
-                "CLI tools, automation engines &amp; bespoke Linux workflows."
+            <!-- Inline metadata strip (mirrors date · viewers · views in reference.avif) -->
+            <div class="hero-meta-bar anime-slice" style="--delay: 0.52s">
+              <span class="hero-meta-item">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="2.5" y="4" width="15" height="13.5" />
+                  <path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3" />
+                </svg>
+                <span id="gh-repos">10 Public Repositories</span>
               </span>
+              <span class="hero-meta-item">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7" />
+                  <path d="M10 6v4.2l2.8 1.7" />
+                </svg>
+                <span id="gh-contrib-total">Loading live...</span>
+              </span>
+              <span class="hero-meta-item">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M10 3l2.1 4.4 4.9.7-3.5 3.4.8 4.9L10 14.1l-4.3 2.3.8-4.9L3 8.1l4.9-.7L10 3z" />
+                </svg>
+                <span id="gh-stars">Syncing...</span>
+              </span>
+              <span class="hero-meta-item">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="7" cy="7" r="2.7" />
+                  <circle cx="13.8" cy="8.2" r="2.1" />
+                  <path d="M2.5 16c.6-2.8 2.4-4.2 4.5-4.2s3.9 1.4 4.5 4.2M12.2 15.8c.4-1.8 1.5-2.8 2.9-2.8 1.3 0 2.3.9 2.7 2.8" />
+                </svg>
+                <span id="gh-network">Syncing GitHub...</span>
+              </span>
+              <span class="hero-sync-badge" id="gh-sync-badge">SYNCING...</span>
             </div>
-          </aside>
-        </div>
-
-        <!-- Architectural hairline & chapter bar -->
-        <div class="container hero-strip">
-          <div class="strip-item">
-            <span class="strip-label">FOCUS</span>
-            <span class="strip-value">Terminal AI · Web Scraping · Desktop Widgets</span>
-          </div>
-          <div class="strip-item">
-            <span class="strip-label">PORTFOLIO</span>
-            <a
-              class="strip-link"
-              href="https://dexorto1.github.io/dexorto/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              dexorto1.github.io/dexorto ↗
-            </a>
-          </div>
-          <div class="strip-item">
-            <span class="strip-label">SCROLL</span>
-            <a class="strip-link" href="#projects">Archive 01 ↓</a>
           </div>
         </div>
       </section>
 
-      <!-- Projects Section -->
-      <section class="section projects" id="projects">
+      <!-- Band 2: Crisp White Selected Projects Section (mirrors white Lyrics band in reference.avif) -->
+      <section class="section section-white projects" id="projects">
         <div class="container">
-          <div class="section-head reveal">
-            <div class="section-title-wrap">
-              <p class="section-chapter">CHAPTER 01 // ARCHIVE</p>
-              <h2>Selected <em>Projects.</em></h2>
+          <!-- Editorial utility strip (mirrors Earrings Lyrics | Translations | Contributors bar) -->
+          <div class="projects-utility reveal">
+            <div class="utility-left">
+              <span class="utility-icon-title">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7.5" />
+                  <path d="M10 9v5M10 6.2v.4" stroke-linecap="square" />
+                </svg>
+                <strong>All Repositories</strong>
+              </span>
+
+              <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+                <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+                  All <span class="filter-count">10</span>
+                </button>
+                <button class="filter-btn" type="button" data-filter="ai" role="tab" aria-selected="false">
+                  AI &amp; Automation <span class="filter-count">02</span>
+                </button>
+                <button class="filter-btn" type="button" data-filter="linux" role="tab" aria-selected="false">
+                  Linux &amp; Desktop <span class="filter-count">03</span>
+                </button>
+                <button class="filter-btn" type="button" data-filter="tooling" role="tab" aria-selected="false">
+                  Web, Mobile &amp; Tools <span class="filter-count">05</span>
+                </button>
+              </div>
             </div>
-            <p class="section-desc">
-              Production tools, desktop assistants, and native Linux widgets pulled directly from my
-              open-source work on GitHub.
-            </p>
+
+            <div class="utility-right">
+              <span class="utility-count" id="projects-match-count">Showing 10 of 10</span>
+              <span class="utility-divider" aria-hidden="true"></span>
+              <a
+                class="utility-repo-link"
+                href="https://github.com/Dexorto1?tab=repositories"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span class="avatar-stack" aria-hidden="true">
+                  <i>桜</i>
+                  <i>Py</i>
+                  <i>JS</i>
+                </span>
+                <span>All Repositories ↗</span>
+              </a>
+            </div>
           </div>
 
-          <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
-            <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">
-              All <span class="filter-count">06</span>
-            </button>
-            <button class="filter-btn" type="button" data-filter="ai" role="tab" aria-selected="false">
-              AI &amp; Automation <span class="filter-count">02</span>
-            </button>
-            <button class="filter-btn" type="button" data-filter="linux" role="tab" aria-selected="false">
-              Linux &amp; Desktop <span class="filter-count">02</span>
-            </button>
-            <button class="filter-btn" type="button" data-filter="tooling" role="tab" aria-selected="false">
-              Web &amp; Security <span class="filter-count">02</span>
-            </button>
+          <div class="section-editorial-head reveal">
+            <h2>All <em>Repositories.</em></h2>
+            <p class="section-desc">
+              Every original public repository from <strong>@Dexorto1</strong> (forks excluded) —
+              synced live from the GitHub API.
+            </p>
           </div>
 
           <div class="projects-grid" id="projects-grid">
             <!-- 01: Dexorto AI -->
-            <article class="project-card custom-spotlight-card reveal" data-category="ai" data-repo="dexorto-ai">
-              <div class="hud-corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
+            <article class="project-card custom-spotlight-card reveal" data-category="ai" data-repo="dexorto-ai" data-index="0">
               <div class="card-top">
                 <div class="project-meta">
-                  <span class="index">PROJ // 01</span>
-                  <span class="project-type">AI &amp; Systems</span>
+                  <span class="index">01 / AI &amp; Systems</span>
+                  <button class="dock-load-btn" type="button" data-load-dock="0" title="Feature in bottom dock">
+                    ▸ Dock
+                  </button>
                 </div>
                 <h3>Dexorto AI</h3>
-                <p>
-                  Desktop AI voice companion and autonomous Linux assistant with continuous
-                  wake-word activation, multi-provider LLM fallback (Gemini, Groq, OpenRouter),
-                  live hardware telemetry, MCP JSON-RPC 2.0 tooling, and bilingual English/Hindi
-                  neural speech.
+                <p class="project-body">
+                  <mark class="lyric-hl">Desktop AI voice companion and autonomous Linux assistant</mark>
+                  with continuous wake-word activation, multi-provider LLM fallback (Gemini, Groq,
+                  OpenRouter), live hardware telemetry, MCP JSON-RPC 2.0 tooling, and bilingual
+                  English/Hindi neural speech.
                 </p>
               </div>
               <div class="card-bottom">
@@ -335,20 +521,19 @@
             </article>
 
             <!-- 02: ClientForge AI -->
-            <article class="project-card custom-spotlight-card reveal" data-category="ai" data-repo="scraper">
-              <div class="hud-corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
+            <article class="project-card custom-spotlight-card reveal" data-category="ai" data-repo="scraper" data-index="1">
               <div class="card-top">
                 <div class="project-meta">
-                  <span class="index">PROJ // 02</span>
-                  <span class="project-type">Automation Engine</span>
+                  <span class="index">02 / Automation Engine</span>
+                  <button class="dock-load-btn" type="button" data-load-dock="1" title="Feature in bottom dock">
+                    ▸ Dock
+                  </button>
                 </div>
                 <h3>ClientForge AI</h3>
-                <p>
-                  Self-hosted B2B lead prospecting and technical website audit platform. Crawls
-                  business endpoints, measures 3-second TTFB, SSL, mobile responsiveness, and SEO
-                  health (A–F grading), and compiles executive ReportLab PDF proposals.
+                <p class="project-body">
+                  <mark class="lyric-hl">Self-hosted B2B lead prospecting and website audit platform.</mark>
+                  Crawls business endpoints, measures 3-second TTFB, SSL, mobile responsiveness,
+                  and SEO health (A–F grading), and compiles executive ReportLab PDF proposals.
                 </p>
               </div>
               <div class="card-bottom">
@@ -373,18 +558,17 @@
             </article>
 
             <!-- 03: Seelen UI KDE Suite -->
-            <article class="project-card custom-spotlight-card reveal" data-category="linux" data-repo="seleen-ui-">
-              <div class="hud-corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
+            <article class="project-card custom-spotlight-card reveal" data-category="linux" data-repo="seleen-ui-" data-index="2">
               <div class="card-top">
                 <div class="project-meta">
-                  <span class="index">PROJ // 03</span>
-                  <span class="project-type">KDE Plasma Suite</span>
+                  <span class="index">03 / KDE Plasma Suite</span>
+                  <button class="dock-load-btn" type="button" data-load-dock="2" title="Feature in bottom dock">
+                    ▸ Dock
+                  </button>
                 </div>
                 <h3>Seelen UI KDE Widgets</h3>
-                <p>
-                  Curated collection of 12 native KDE Plasma 5 &amp; 6 desktop applets
+                <p class="project-body">
+                  <mark class="lyric-hl">12 native KDE Plasma 5 &amp; 6 desktop applets</mark>
                   (<code>.plasmoid</code>) crafted in QtQuick/QML — including chrono dial clock,
                   synced lyrics player, system telemetry HUD, network monitor, focus timer, and
                   daily quest tracker.
@@ -412,20 +596,20 @@
             </article>
 
             <!-- 04: minidex-lyrics -->
-            <article class="project-card custom-spotlight-card reveal" data-category="linux" data-repo="minidex-lyrics">
-              <div class="hud-corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
+            <article class="project-card custom-spotlight-card reveal" data-category="linux" data-repo="minidex-lyrics" data-index="3">
               <div class="card-top">
                 <div class="project-meta">
-                  <span class="index">PROJ // 04</span>
-                  <span class="project-type">Desktop Widget</span>
+                  <span class="index">04 / Desktop Widget</span>
+                  <button class="dock-load-btn" type="button" data-load-dock="3" title="Feature in bottom dock">
+                    ▸ Dock
+                  </button>
                 </div>
                 <h3>minidex-lyrics</h3>
-                <p>
-                  Lightweight KDE Plasma widget and standalone <code>plasmawindowed</code> music
-                  card compatible with Hyprland, Sway, and i3. Streams synchronized LRCLIB lyrics,
-                  supports timestamp click-seeking, and integrates universal MPRIS2 controls.
+                <p class="project-body">
+                  <mark class="lyric-hl">Lightweight KDE widget &amp; standalone music card</mark>
+                  for Hyprland, Sway, and i3 via <code>plasmawindowed</code>. Streams synchronized
+                  LRCLIB lyrics, supports timestamp click-seeking, and integrates universal MPRIS2
+                  controls.
                 </p>
               </div>
               <div class="card-bottom">
@@ -450,20 +634,20 @@
             </article>
 
             <!-- 05: Discord Server Cloner -->
-            <article class="project-card custom-spotlight-card reveal" data-category="tooling" data-repo="DISCORD-SERVER-CLONER">
-              <div class="hud-corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
+            <article class="project-card custom-spotlight-card reveal" data-category="tooling" data-repo="DISCORD-SERVER-CLONER" data-index="4">
               <div class="card-top">
                 <div class="project-meta">
-                  <span class="index">PROJ // 05</span>
-                  <span class="project-type">Bot Architecture</span>
+                  <span class="index">05 / Bot Architecture</span>
+                  <button class="dock-load-btn" type="button" data-load-dock="4" title="Feature in bottom dock">
+                    ▸ Dock
+                  </button>
                 </div>
                 <h3>Discord Server Cloner</h3>
-                <p>
-                  Server structure backup and migration utility written in JavaScript. Captures
-                  roles, permission hierarchies, categories, channels, and recent channel history,
-                  rebuilding layouts and replaying messages via webhooks.
+                <p class="project-body">
+                  <mark class="lyric-hl">Server structure backup and migration utility</mark>
+                  written in JavaScript. Captures roles, permission hierarchies, categories,
+                  channels, and recent channel history, rebuilding layouts and replaying messages
+                  via webhooks.
                 </p>
               </div>
               <div class="card-bottom">
@@ -487,125 +671,299 @@
               </div>
             </article>
 
-            <!-- 06: Bit-Vault -->
-            <article class="project-card custom-spotlight-card reveal" data-category="tooling">
-              <div class="hud-corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
+            <!-- 06: DEX-MUSIC -->
+            <article class="project-card custom-spotlight-card reveal" data-category="tooling" data-repo="DEX-MUSIC" data-index="5">
               <div class="card-top">
                 <div class="project-meta">
-                  <span class="index">PROJ // 06</span>
-                  <span class="project-type">Security &amp; Crypto</span>
+                  <span class="index">06 / Android App</span>
+                  <button class="dock-load-btn" type="button" data-load-dock="5" title="Feature in bottom dock">
+                    ▸ Dock
+                  </button>
                 </div>
-                <h3>Bit-Vault</h3>
-                <p>
-                  Zero-knowledge encrypted personal vault and secret-storage architecture featured
-                  in my Dexorto ecosystem — built around AES-256 local encryption, 2FA TOTP
-                  authentication, and automated credential breach auditing.
+                <h3>DEX-MUSIC</h3>
+                <p class="project-body">
+                  <mark class="lyric-hl">Music application for Android</mark> from the Dexorto
+                  ecosystem, focused on streamlined playback and custom mobile audio tooling.
                 </p>
               </div>
               <div class="card-bottom">
                 <div class="tags">
-                  <span>AES-256</span>
-                  <span>Zero-Knowledge</span>
-                  <span>2FA TOTP</span>
-                  <span>Security</span>
+                  <span>Smali</span>
+                  <span>Android</span>
+                  <span>Music</span>
                 </div>
                 <div class="project-actions">
-                  <span class="project-lang">Dexorto Ecosystem</span>
+                  <span class="project-lang">Primary: Smali</span>
                   <a
                     class="project-link"
-                    href="https://github.com/Dexorto1"
+                    href="https://github.com/Dexorto1/DEX-MUSIC"
                     target="_blank"
                     rel="noreferrer"
                   >
-                    GitHub Profile <span class="arrow">↗</span>
+                    Repository <span class="arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 07: dex-manager -->
+            <article class="project-card custom-spotlight-card reveal" data-category="linux" data-repo="dex-manager" data-index="6">
+              <div class="card-top">
+                <div class="project-meta">
+                  <span class="index">07 / System Utility</span>
+                  <button class="dock-load-btn" type="button" data-load-dock="6" title="Feature in bottom dock">
+                    ▸ Dock
+                  </button>
+                </div>
+                <h3>dex-manager</h3>
+                <p class="project-body">
+                  <mark class="lyric-hl">Lightweight Python file manager</mark> built for fast,
+                  minimal desktop navigation and streamlined local file workflows.
+                </p>
+              </div>
+              <div class="card-bottom">
+                <div class="tags">
+                  <span>Python</span>
+                  <span>File Manager</span>
+                  <span>Desktop</span>
+                </div>
+                <div class="project-actions">
+                  <span class="project-lang">Primary: Python</span>
+                  <a
+                    class="project-link"
+                    href="https://github.com/Dexorto1/dex-manager"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Repository <span class="arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 08: dexorto -->
+            <article class="project-card custom-spotlight-card reveal" data-category="tooling" data-repo="dexorto" data-index="7">
+              <div class="card-top">
+                <div class="project-meta">
+                  <span class="index">08 / Web Portfolio</span>
+                  <button class="dock-load-btn" type="button" data-load-dock="7" title="Feature in bottom dock">
+                    ▸ Dock
+                  </button>
+                </div>
+                <h3>dexorto</h3>
+                <p class="project-body">
+                  <mark class="lyric-hl">Personal developer portfolio website</mark> showcasing
+                  projects, live GitHub telemetry, interactive UI components, and contact dispatch.
+                </p>
+              </div>
+              <div class="card-bottom">
+                <div class="tags">
+                  <span>JavaScript</span>
+                  <span>HTML / CSS</span>
+                  <span>Portfolio</span>
+                </div>
+                <div class="project-actions">
+                  <span class="project-lang">JavaScript · ★ 2</span>
+                  <a
+                    class="project-link"
+                    href="https://github.com/Dexorto1/dexorto"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Repository <span class="arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 09: SELFBOT-FOR-DISCORD -->
+            <article class="project-card custom-spotlight-card reveal" data-category="tooling" data-repo="SELFBOT-FOR-DISCORD" data-index="8">
+              <div class="card-top">
+                <div class="project-meta">
+                  <span class="index">09 / Discord Tooling</span>
+                  <button class="dock-load-btn" type="button" data-load-dock="8" title="Feature in bottom dock">
+                    ▸ Dock
+                  </button>
+                </div>
+                <h3>SELFBOT-FOR-DISCORD</h3>
+                <p class="project-body">
+                  <mark class="lyric-hl">JavaScript automation utility for Discord</mark> exploring
+                  custom event handling, client scripting, and command workflows.
+                </p>
+              </div>
+              <div class="card-bottom">
+                <div class="tags">
+                  <span>JavaScript</span>
+                  <span>Discord</span>
+                  <span>Automation</span>
+                </div>
+                <div class="project-actions">
+                  <span class="project-lang">Primary: JavaScript</span>
+                  <a
+                    class="project-link"
+                    href="https://github.com/Dexorto1/SELFBOT-FOR-DISCORD"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Repository <span class="arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 10: dexorto1 (profile repo) -->
+            <article class="project-card custom-spotlight-card reveal" data-category="tooling" data-repo="dexorto1" data-index="9">
+              <div class="card-top">
+                <div class="project-meta">
+                  <span class="index">10 / GitHub Profile</span>
+                  <button class="dock-load-btn" type="button" data-load-dock="9" title="Feature in bottom dock">
+                    ▸ Dock
+                  </button>
+                </div>
+                <h3>dexorto1</h3>
+                <p class="project-body">
+                  <mark class="lyric-hl">GitHub profile README repository</mark> introducing
+                  Neel Upadhyay, current focus areas, stack highlights, and open-source links.
+                </p>
+              </div>
+              <div class="card-bottom">
+                <div class="tags">
+                  <span>Markdown</span>
+                  <span>Profile</span>
+                  <span>README</span>
+                </div>
+                <div class="project-actions">
+                  <span class="project-lang">Profile Repo</span>
+                  <a
+                    class="project-link"
+                    href="https://github.com/Dexorto1/dexorto1"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Repository <span class="arrow">↗</span>
                   </a>
                 </div>
               </div>
             </article>
           </div>
+
+          <p class="ecosystem-note reveal">
+            <strong>Also in the Dexorto ecosystem:</strong> Bit-Vault — zero-knowledge AES-256
+            encrypted personal vault &amp; 2FA TOTP architecture (private / non-public repo).
+          </p>
+
+          <!-- Shown only when search returns zero matches -->
+          <div class="projects-empty" id="projects-empty" hidden>
+            <p>No projects matched <strong id="projects-empty-query"></strong>.</p>
+            <button type="button" class="btn btn-paper" id="clear-search-btn">Reset Search</button>
+          </div>
         </div>
       </section>
 
-      <!-- Real-Time GitHub Activity & Contributions Section -->
-      <section class="section activity" id="activity">
+      <!-- Band 3: Full-Bleed Sakura "About" & Live GitHub Activity (mirrors reference2.avif!) -->
+      <section class="section section-sakura about" id="about">
         <div class="container">
-          <div class="section-head reveal">
-            <div class="section-title-wrap">
-              <p class="section-chapter">CHAPTER 02 // TELEMETRY</p>
-              <h2>GitHub <em>Activity.</em></h2>
-            </div>
-            <p class="section-desc">
-              Live contribution matrix, commit streaks, and repository language breakdown fetched
-              in real time from <strong>@Dexorto1</strong>.
-            </p>
-          </div>
+          <div class="about-editorial reveal">
+            <h2 class="about-heading">About</h2>
 
-          <div class="telemetry-metrics reveal">
-            <article class="metric-card custom-spotlight-card">
-              <span class="metric-label">CONTRIBUTIONS (12M)</span>
-              <span class="metric-value" id="gh-stat-total">—</span>
-            </article>
-            <article class="metric-card custom-spotlight-card">
-              <span class="metric-label">ACTIVE DAYS</span>
-              <span class="metric-value" id="gh-stat-active">—</span>
-            </article>
-            <article class="metric-card custom-spotlight-card">
-              <span class="metric-label">LONGEST STREAK</span>
-              <span class="metric-value" id="gh-stat-streak">—</span>
-            </article>
-            <article class="metric-card custom-spotlight-card">
-              <span class="metric-label">PEAK OUTPUT</span>
-              <span class="metric-value" id="gh-stat-peak">—</span>
-            </article>
-          </div>
-
-          <div class="heatmap-panel custom-spotlight-card reveal">
-            <div class="hud-corners" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
-
-            <div class="heatmap-head">
-              <span class="heatmap-title">CONTRIBUTION MATRIX // LAST 52 WEEKS</span>
-              <span class="heatmap-readout" id="gh-heatmap-readout">
-                Hover any cell to inspect daily activity
+            <!-- Hatched Diagonal-Stripe Banner (signature element from reference2.avif) -->
+            <div class="status-banner" role="status" aria-live="polite">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M10 2.8L18 16.8H2L10 2.8Z" />
+                <path d="M10 8v4M10 14.2v.4" stroke-linecap="square" />
+              </svg>
+              <span id="gh-banner-status">
+                Live GitHub telemetry connects directly to <a href="https://github.com/Dexorto1" target="_blank" rel="noreferrer">@Dexorto1</a>
               </span>
             </div>
 
-            <div class="heatmap-scroll">
-              <div
-                class="heatmap-grid"
-                id="gh-heatmap-grid"
-                role="region"
-                aria-label="GitHub contribution heatmap"
-              ></div>
+            <div class="about-meta-row">
+              <span>Developer Bio</span>
+              <a href="https://github.com/Dexorto1" target="_blank" rel="noreferrer">1 maintainer · @Dexorto1</a>
             </div>
 
-            <div class="heatmap-footer">
-              <div class="langs-bar" id="gh-langs-bar" aria-label="Top repository languages"></div>
-              <div class="heatmap-legend" aria-label="Contribution intensity legend">
-                <span>Less</span>
-                <i class="heatmap-cell level-0"></i>
-                <i class="heatmap-cell level-1"></i>
-                <i class="heatmap-cell level-2"></i>
-                <i class="heatmap-cell level-3"></i>
-                <i class="heatmap-cell level-4"></i>
-                <span>More</span>
+            <p class="about-bio">
+              I’m <strong>Neel Upadhyay</strong> (<strong>dexorto</strong>), a Python developer and
+              automation engineer who treats software like a finely tuned Linux desktop — fast,
+              minimal, and built for everyday utility. Since launching <strong>@Dexorto1</strong> in
+              December 2025, I’ve shipped autonomous voice assistants, web auditing engines, and a
+              12-widget KDE Plasma suite across Hyprland and desktop environments.
+            </p>
+
+            <!-- Action/reaction metric bar (mirrors 👍 +19  👎  💬 1  ⚡  ↗ Share in reference2.avif) -->
+            <div class="about-actions-row">
+              <div class="about-inline-stats">
+                <span class="inline-stat">
+                  <strong>12M</strong>
+                  <span id="gh-stat-total">—</span>
+                  <small>contributions</small>
+                </span>
+                <span class="inline-stat">
+                  <span id="gh-stat-active">—</span>
+                  <small>active days</small>
+                </span>
+                <span class="inline-stat">
+                  <span id="gh-stat-streak">—</span>
+                  <small>longest streak</small>
+                </span>
+                <span class="inline-stat">
+                  <span id="gh-stat-peak">—</span>
+                  <small>peak day</small>
+                </span>
+              </div>
+
+              <div class="about-share-controls">
+                <button class="share-btn" type="button" id="share-btn">
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M12.5 3.5H16.5V7.5M16.5 3.5L9.5 10.5M8.5 5H4.5V16H15.5V12" />
+                  </svg>
+                  <span id="share-btn-label">Share</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live GitHub Activity Heatmap Panel -->
+          <div class="activity-block reveal" id="activity">
+            <div class="heatmap-panel custom-spotlight-card">
+              <div class="heatmap-head">
+                <span class="heatmap-title">CONTRIBUTION MATRIX // LAST 52 WEEKS</span>
+                <span class="heatmap-readout" id="gh-heatmap-readout">
+                  Hover any cell to inspect daily activity
+                </span>
+              </div>
+
+              <div class="heatmap-scroll">
+                <div
+                  class="heatmap-grid"
+                  id="gh-heatmap-grid"
+                  role="region"
+                  aria-label="GitHub contribution heatmap"
+                ></div>
+              </div>
+
+              <div class="heatmap-footer">
+                <div class="langs-bar" id="gh-langs-bar" aria-label="Top repository languages"></div>
+                <div class="heatmap-legend" aria-label="Contribution intensity legend">
+                  <span>Less</span>
+                  <i class="heatmap-cell level-0"></i>
+                  <i class="heatmap-cell level-1"></i>
+                  <i class="heatmap-cell level-2"></i>
+                  <i class="heatmap-cell level-3"></i>
+                  <i class="heatmap-cell level-4"></i>
+                  <span>More</span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Stack & Capabilities Section -->
-      <section class="section stack" id="stack">
+      <!-- Band 4: Crisp White Core Stack Matrix -->
+      <section class="section section-white stack" id="stack">
         <div class="container">
-          <div class="section-head reveal">
-            <div class="section-title-wrap">
-              <p class="section-chapter">CHAPTER 03 // ARSENAL</p>
-              <h2>Core <em>Stack.</em></h2>
-            </div>
+          <div class="section-editorial-head reveal">
+            <h2>Core <em>Stack.</em></h2>
             <p class="section-desc">
               Languages, frameworks, and Linux tooling I rely on to ship fast, low-overhead
               software.
@@ -614,9 +972,6 @@
 
           <div class="skills-grid">
             <article class="skill-card custom-spotlight-card reveal">
-              <div class="hud-corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
               <div>
                 <div class="skill-head">
                   <span class="skill-index">01</span>
@@ -639,9 +994,6 @@
             </article>
 
             <article class="skill-card custom-spotlight-card reveal">
-              <div class="hud-corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
               <div>
                 <div class="skill-head">
                   <span class="skill-index">02</span>
@@ -664,9 +1016,6 @@
             </article>
 
             <article class="skill-card custom-spotlight-card reveal">
-              <div class="hud-corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
               <div>
                 <div class="skill-head">
                   <span class="skill-index">03</span>
@@ -689,9 +1038,6 @@
             </article>
 
             <article class="skill-card custom-spotlight-card reveal">
-              <div class="hud-corners" aria-hidden="true">
-                <span></span><span></span><span></span><span></span>
-              </div>
               <div>
                 <div class="skill-head">
                   <span class="skill-index">04</span>
@@ -715,14 +1061,11 @@
         </div>
       </section>
 
-      <!-- Timeline Section -->
-      <section class="section journey" id="journey">
+      <!-- Band 5: Full-Bleed Sakura Timeline (mirrors crisp hairline rules in reference2.avif) -->
+      <section class="section section-sakura journey" id="journey">
         <div class="container">
-          <div class="section-head reveal">
-            <div class="section-title-wrap">
-              <p class="section-chapter">CHAPTER 04 // LOGBOOK</p>
-              <h2>The <em>Timeline.</em></h2>
-            </div>
+          <div class="section-editorial-head reveal">
+            <h2>Timeline</h2>
             <p class="section-desc">
               From first lines of code to shipping full automation suites and custom desktop
               ecosystems.
@@ -791,11 +1134,11 @@
         </div>
       </section>
 
-      <!-- Contact Section -->
-      <section class="section contact" id="contact">
+      <!-- Band 6: Crisp White Contact Section -->
+      <section class="section section-white contact" id="contact">
         <div class="container contact-grid">
           <div class="contact-copy reveal">
-            <p class="section-chapter">CHAPTER 05 // TRANSMISSION</p>
+            <p class="section-kicker">CHAPTER 05 // TRANSMISSION</p>
             <h2>Let’s build<br /><em>something.</em></h2>
             <p class="contact-lead">
               Have a project, automation idea, or collaboration in mind? Reach out directly or send
@@ -838,9 +1181,6 @@
           </div>
 
           <form class="contact-form custom-spotlight-card reveal" id="contact-form">
-            <div class="hud-corners" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </div>
             <div class="form-header">
               <span>DIRECT DISPATCH</span>
               <span>ENCRYPTED // HTTPS</span>
@@ -875,7 +1215,7 @@
             </label>
 
             <div class="form-actions">
-              <button class="btn btn-primary" type="submit">
+              <button class="btn btn-ink" type="submit">
                 <span>Send Message</span>
                 <span class="btn-arrow">↗</span>
               </button>
@@ -886,23 +1226,118 @@
       </section>
     </main>
 
+    <!-- Ink-Black Footer Bookend -->
     <footer class="site-footer">
       <div class="container footer-inner">
-        <a class="brand" href="#top">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-text">dexorto</span>
+        <a class="brand brand-light" href="#top">
+          <span class="footer-blossom" aria-hidden="true">桜</span>
+          <span class="brand-text">DEXORTO</span>
         </a>
-        <p class="footer-meta">© <span id="current-year"></span> Neel Upadhyay — Built in black, white &amp; forest green.</p>
-        <a
-          class="footer-link"
-          href="https://github.com/Dexorto1"
-          target="_blank"
-          rel="noreferrer"
-        >
-          @Dexorto1 ↗
-        </a>
+        <p class="footer-meta">
+          © <span id="current-year"></span> Neel Upadhyay — Built in sakura, white &amp; ink.
+        </p>
+        <div class="footer-right">
+          <button
+            type="button"
+            class="petal-toggle"
+            id="petal-toggle"
+            aria-pressed="false"
+            title="Pause or resume drifting sakura petals"
+          >
+            Petals: On
+          </button>
+          <a
+            class="footer-link"
+            href="https://github.com/Dexorto1"
+            target="_blank"
+            rel="noreferrer"
+          >
+            @Dexorto1 ↗
+          </a>
+        </div>
       </div>
     </footer>
+
+    <!-- Floating Bottom Featured-Project Dock (signature element from BOTH reference.avif & reference2.avif!) -->
+    <aside class="bottom-dock" id="bottom-dock" aria-label="Featured project player dock">
+      <button class="dock-thumb" id="dock-jump-btn" type="button" title="Jump to featured project">
+        <img
+          src="https://avatars.githubusercontent.com/u/250877741?v=4"
+          alt=""
+          width="38"
+          height="38"
+        />
+      </button>
+
+      <div class="dock-info">
+        <button class="dock-title" id="dock-title" type="button">Dexorto AI</button>
+        <span class="dock-subtitle" id="dock-subtitle">Python · AI &amp; Systems</span>
+      </div>
+
+      <div class="dock-controls">
+        <button class="dock-icon-btn" id="dock-prev" type="button" aria-label="Previous project">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+            <path d="M3 2.5h1.8v11H3zM12.5 2.5L5.5 8l7 5.5z" />
+          </svg>
+        </button>
+        <button class="dock-play-btn" id="dock-play" type="button" aria-label="Play project showcase cycle" aria-pressed="false">
+          <svg class="icon-play" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+            <path d="M4 2.2L13.5 8L4 13.8z" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+            <path d="M3.5 2.5H6.5V13.5H3.5zM9.5 2.5H12.5V13.5H9.5z" />
+          </svg>
+        </button>
+        <button class="dock-icon-btn" id="dock-next" type="button" aria-label="Next project">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+            <path d="M11.2 2.5H13v11h-1.8zM3.5 2.5l7 5.5-7 5.5z" />
+          </svg>
+        </button>
+      </div>
+
+      <span class="dock-time" id="dock-index">01/10</span>
+
+      <div
+        class="dock-scrubber"
+        id="dock-scrubber"
+        role="slider"
+        tabindex="0"
+        aria-label="Featured project scrubber"
+        aria-valuemin="1"
+        aria-valuemax="10"
+        aria-valuenow="1"
+      >
+        <div class="dock-track">
+          <div class="dock-track-fill" id="dock-track-fill"></div>
+          <span class="dock-scrubber-dot" id="dock-scrubber-dot"></span>
+        </div>
+      </div>
+
+      <span class="dock-time dock-remaining" id="dock-remaining">-09</span>
+
+      <a
+        class="dock-brand-link"
+        id="dock-repo-link"
+        href="https://github.com/Dexorto1/dexorto-ai"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+          <path d="M10 1.5a8.5 8.5 0 0 0-2.69 16.56c.43.08.58-.18.58-.41v-1.45c-2.36.51-2.86-1.14-2.86-1.14-.38-.98-.94-1.24-.94-1.24-.77-.52.06-.51.06-.51.85.06 1.3.87 1.3.87.76 1.3 1.98.92 2.47.7.08-.55.3-.92.54-1.13-1.89-.22-3.87-.94-3.87-4.2 0-.93.33-1.68.87-2.28-.09-.22-.38-1.08.08-2.25 0 0 .71-.23 2.34.87a8.1 8.1 0 0 1 4.26 0c1.62-1.1 2.33-.87 2.33-.87.46 1.17.17 2.03.08 2.25.54.6.87 1.35.87 2.28 0 3.27-1.99 3.98-3.88 4.19.3.26.58.78.58 1.57v2.33c0 .23.16.5.59.41A8.5 8.5 0 0 0 10 1.5Z" />
+        </svg>
+        <span>GitHub</span>
+      </a>
+
+      <button class="dock-close" id="dock-close" type="button" aria-label="Minimize featured project dock" title="Minimize dock">
+        ×
+      </button>
+    </aside>
+
+    <!-- Restore pill shown when dock is minimized -->
+    <button class="dock-restore" id="dock-restore" type="button" hidden>
+      <span class="dock-restore-dot" aria-hidden="true">桜</span>
+      <span>Showcase</span>
+    </button>
 
     <script>
       window.setTimeout(() => {
@@ -913,7 +1348,7 @@
           if (c) c.style.display = 'none';
           document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
         }
-      }, 1200);
+      }, 3400);
     </script>
     <script type="module" src="script.js"></script>
   </body>

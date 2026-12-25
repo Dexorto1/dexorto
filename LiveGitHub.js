@@ -1,10 +1,10 @@
 const GITHUB_USER = 'Dexorto1';
-const CACHE_KEY = 'dexorto_github_realtime_v1';
+const CACHE_KEY = 'dexorto_github_realtime_v2';
 const CACHE_TTL_MS = 10 * 60 * 1000; // 10 minutes
 
 const ENDPOINTS = {
   user: `https://api.github.com/users/${GITHUB_USER}`,
-  repos: `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=30`,
+  repos: `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`,
   contributions: `https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`
 };
 
@@ -98,10 +98,31 @@ function formatMonthYear(iso) {
   return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 }
 
-function renderProfile(user, totalContributions, totalStars, modeLabel) {
+function updateBannerStatus(modeLabel) {
+  const bannerEl = document.getElementById('gh-banner-status');
+  if (!bannerEl) return;
+
+  bannerEl.textContent = '';
+  const prefix =
+    modeLabel === 'LIVE // SYNCED'
+      ? 'Live GitHub telemetry synced directly from '
+      : modeLabel === 'SYNCING...'
+        ? 'Syncing cached telemetry with '
+        : 'Showing cached snapshot — GitHub API unavailable for ';
+
+  bannerEl.appendChild(document.createTextNode(prefix));
+  const link = document.createElement('a');
+  link.href = `https://github.com/${GITHUB_USER}`;
+  link.target = '_blank';
+  link.rel = 'noreferrer';
+  link.textContent = `@${GITHUB_USER}`;
+  bannerEl.appendChild(link);
+}
+
+function renderProfile(user, totalContributions, totalStars, modeLabel, ownRepoCount) {
   const avatarEl = document.getElementById('gh-avatar');
   if (avatarEl && user?.avatar_url) {
-    const liveAvatarUrl = `${user.avatar_url}${user.avatar_url.includes('?') ? '&' : '?'}s=160`;
+    const liveAvatarUrl = `${user.avatar_url}${user.avatar_url.includes('?') ? '&' : '?'}s=320`;
     if (avatarEl.src !== liveAvatarUrl) {
       avatarEl.src = liveAvatarUrl;
     }
@@ -112,9 +133,25 @@ function renderProfile(user, totalContributions, totalStars, modeLabel) {
     badgeEl.textContent = modeLabel;
   }
 
+  updateBannerStatus(modeLabel);
+
+  const repoTotal = typeof ownRepoCount === 'number' && ownRepoCount > 0 ? ownRepoCount : user?.public_repos;
+
+  const heroMetricEl = document.getElementById('gh-hero-stars');
+  if (heroMetricEl) {
+    const labelEl = heroMetricEl.nextElementSibling;
+    if (typeof totalStars === 'number' && totalStars > 0) {
+      heroMetricEl.textContent = String(totalStars).padStart(2, '0');
+      if (labelEl) labelEl.textContent = 'STARS';
+    } else if (typeof repoTotal === 'number') {
+      heroMetricEl.textContent = String(repoTotal).padStart(2, '0');
+      if (labelEl) labelEl.textContent = 'REPOS';
+    }
+  }
+
   const reposEl = document.getElementById('gh-repos');
-  if (reposEl && typeof user?.public_repos === 'number') {
-    reposEl.textContent = `${user.public_repos} Public Repositories`;
+  if (reposEl && typeof repoTotal === 'number') {
+    reposEl.textContent = `${repoTotal} Public Repositories`;
   }
 
   const networkEl = document.getElementById('gh-network');
@@ -133,25 +170,182 @@ function renderProfile(user, totalContributions, totalStars, modeLabel) {
   }
 }
 
+function inferRepoCategory(repo) {
+  const hay = [
+    repo.name || '',
+    repo.description || '',
+    repo.language || '',
+    ...(Array.isArray(repo.topics) ? repo.topics : [])
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  if (/(discord|selfbot|cloner|android|smali|music|portfolio|profile|readme)/.test(hay)) {
+    return 'tooling';
+  }
+  if (/(kde|plasma|qml|hyprland|sway|linux|widget|plasmoid|lyric|manager|desktop|shell|bash|dotfile)/.test(hay)) {
+    return 'linux';
+  }
+  if (/(ai|llm|agent|voice|scraper|automation|gemini|groq|mcp)/.test(hay)) {
+    return 'ai';
+  }
+  return 'tooling';
+}
+
+function formatRepoMeta(repo) {
+  const parts = [];
+  if (repo.language) parts.push(repo.language);
+  if (repo.stargazers_count > 0) parts.push(`★ ${repo.stargazers_count}`);
+  const pushed = formatMonthYear(repo.pushed_at || repo.updated_at);
+  if (pushed) parts.push(`Updated ${pushed}`);
+  return parts.length > 0 ? parts.join(' · ') : 'Public Repo';
+}
+
+function createRepoCard(repo, cardIndex) {
+  const category = inferRepoCategory(repo);
+  const article = document.createElement('article');
+  article.className = 'project-card custom-spotlight-card visible';
+  article.dataset.category = category;
+  article.dataset.repo = repo.name;
+  article.dataset.index = String(cardIndex);
+
+  const cardTop = document.createElement('div');
+  cardTop.className = 'card-top';
+
+  const meta = document.createElement('div');
+  meta.className = 'project-meta';
+
+  const indexSpan = document.createElement('span');
+  indexSpan.className = 'index';
+  const typeLabel =
+    category === 'ai'
+      ? 'AI & Automation'
+      : category === 'linux'
+        ? 'Linux & Desktop'
+        : 'Repository';
+  indexSpan.textContent = `${String(cardIndex + 1).padStart(2, '0')} / ${typeLabel}`;
+
+  const dockBtn = document.createElement('button');
+  dockBtn.className = 'dock-load-btn';
+  dockBtn.type = 'button';
+  dockBtn.dataset.loadDock = String(cardIndex);
+  dockBtn.title = 'Feature in bottom dock';
+  dockBtn.textContent = '▸ Dock';
+
+  meta.append(indexSpan, dockBtn);
+
+  const heading = document.createElement('h3');
+  heading.textContent = repo.name;
+
+  const body = document.createElement('p');
+  body.className = 'project-body';
+  const desc = (repo.description || '').trim();
+  const mark = document.createElement('mark');
+  mark.className = 'lyric-hl';
+  mark.textContent = desc || `Public repository ${repo.name}`;
+  body.appendChild(mark);
+  body.appendChild(document.createTextNode(' — synced directly from GitHub @Dexorto1.'));
+
+  cardTop.append(meta, heading, body);
+
+  const cardBottom = document.createElement('div');
+  cardBottom.className = 'card-bottom';
+
+  const tags = document.createElement('div');
+  tags.className = 'tags';
+  const tagList = [];
+  if (repo.language) tagList.push(repo.language);
+  if (Array.isArray(repo.topics)) {
+    repo.topics.slice(0, 3).forEach((t) => {
+      if (t && !tagList.includes(t)) tagList.push(t);
+    });
+  }
+  if (tagList.length === 0) tagList.push('GitHub');
+  tagList.forEach((label) => {
+    const span = document.createElement('span');
+    span.textContent = label;
+    tags.appendChild(span);
+  });
+
+  const actions = document.createElement('div');
+  actions.className = 'project-actions';
+
+  const langEl = document.createElement('span');
+  langEl.className = 'project-lang';
+  langEl.textContent = formatRepoMeta(repo);
+
+  const link = document.createElement('a');
+  link.className = 'project-link';
+  link.href = repo.html_url || `https://github.com/${GITHUB_USER}/${repo.name}`;
+  link.target = '_blank';
+  link.rel = 'noreferrer';
+  link.textContent = 'Repository ';
+  const arrow = document.createElement('span');
+  arrow.className = 'arrow';
+  arrow.textContent = '↗';
+  link.appendChild(arrow);
+
+  actions.append(langEl, link);
+  cardBottom.append(tags, actions);
+
+  article.append(cardTop, cardBottom);
+  return article;
+}
+
 function renderRepoCards(repos = []) {
-  const byName = new Map(repos.map((r) => [r.name.toLowerCase(), r]));
-  document.querySelectorAll('.project-card[data-repo]').forEach((card) => {
+  const grid = document.getElementById('projects-grid');
+  const ownRepos = repos.filter((r) => r && r.name && !r.fork);
+  const byName = new Map(ownRepos.map((r) => [r.name.toLowerCase(), r]));
+  const forkNames = new Set(repos.filter((r) => r && r.fork && r.name).map((r) => r.name.toLowerCase()));
+
+  // 1. Remove any forked repo card if present, and update metadata on own repo cards
+  const existingCards = Array.from(document.querySelectorAll('.project-card[data-repo]'));
+  const cardsByName = new Map();
+  existingCards.forEach((card) => {
     const repoKey = (card.dataset.repo || '').toLowerCase();
+    if (forkNames.has(repoKey)) {
+      card.remove();
+      return;
+    }
+    cardsByName.set(repoKey, card);
+
     const repo = byName.get(repoKey);
     if (!repo) return;
 
     const langEl = card.querySelector('.project-lang');
     if (langEl) {
-      const parts = [];
-      if (repo.language) parts.push(repo.language);
-      if (repo.stargazers_count > 0) parts.push(`★ ${repo.stargazers_count}`);
-      const pushed = formatMonthYear(repo.pushed_at || repo.updated_at);
-      if (pushed) parts.push(`Updated ${pushed}`);
-      if (parts.length > 0) {
-        langEl.textContent = parts.join(' · ');
-      }
+      langEl.textContent = formatRepoMeta(repo);
+    }
+    const linkEl = card.querySelector('.project-link');
+    if (linkEl && repo.html_url) {
+      linkEl.href = repo.html_url;
     }
   });
+
+  // 2. Append any non-fork repositories returned by GitHub that aren't already rendered
+  const addedCards = [];
+  if (grid && ownRepos.length > 0) {
+    let nextIdx = document.querySelectorAll('.project-card').length;
+    ownRepos.forEach((repo) => {
+      const key = repo.name.toLowerCase();
+      if (cardsByName.has(key)) return;
+      const newCard = createRepoCard(repo, nextIdx);
+      grid.appendChild(newCard);
+      cardsByName.set(key, newCard);
+      addedCards.push(newCard);
+      nextIdx += 1;
+    });
+  }
+
+  // Re-index dock buttons consistently across all cards
+  const allCards = Array.from(document.querySelectorAll('.project-card'));
+  allCards.forEach((card, idx) => {
+    card.dataset.index = String(idx);
+    const dockBtn = card.querySelector('.dock-load-btn');
+    if (dockBtn) dockBtn.dataset.loadDock = String(idx);
+  });
+
+  window.dispatchEvent(new CustomEvent('dexorto:repos-updated', { detail: { addedCards } }));
 }
 
 function renderHeatmap(contribData, repos) {
@@ -228,15 +422,21 @@ function renderHeatmap(contribData, repos) {
   if (langsEl) {
     const langs = computeLanguageBreakdown(repos);
     if (langs.length > 0) {
-      langsEl.innerHTML = langs
-        .map(
-          (item) => `
-          <div class="lang-chip">
-            <span class="lang-name">${item.lang}</span>
-            <span class="lang-pct">${item.pct}%</span>
-          </div>`
-        )
-        .join('');
+      const frag = document.createDocumentFragment();
+      langs.forEach((item) => {
+        const chip = document.createElement('div');
+        chip.className = 'lang-chip';
+        const name = document.createElement('span');
+        name.className = 'lang-name';
+        name.textContent = item.lang;
+        const pct = document.createElement('span');
+        pct.className = 'lang-pct';
+        pct.textContent = `${item.pct}%`;
+        chip.append(name, pct);
+        frag.appendChild(chip);
+      });
+      langsEl.innerHTML = '';
+      langsEl.appendChild(frag);
     }
   }
 }
@@ -245,10 +445,11 @@ export async function initLiveGitHub() {
   const cached = readCache();
 
   if (cached) {
-    const cachedStars = (cached.repos || []).reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
+    const cachedOwnRepos = (cached.repos || []).filter((r) => r && !r.fork);
+    const cachedStars = cachedOwnRepos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
     const cachedTotal = cached.contributions?.total?.lastYear;
-    renderProfile(cached.user, cachedTotal, cachedStars, 'SYNCING...');
-    renderRepoCards(cached.repos);
+    renderProfile(cached.user, cachedTotal, cachedStars, 'SYNCING...', cachedOwnRepos.length);
+    renderRepoCards(cached.repos || []);
     if (cached.contributions) {
       renderHeatmap(cached.contributions, cached.repos);
     }
@@ -269,14 +470,22 @@ export async function initLiveGitHub() {
     if (!user && !contributions && repos.length === 0) {
       const badgeEl = document.getElementById('gh-sync-badge');
       if (badgeEl) badgeEl.textContent = 'SNAPSHOT';
+      updateBannerStatus('SNAPSHOT');
       return;
     }
 
-    const totalStars = repos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
+    const ownRepos = repos.filter((r) => r && !r.fork);
+    const totalStars = ownRepos.reduce((acc, r) => acc + (r.stargazers_count || 0), 0);
     const totalContrib = contributions?.total?.lastYear;
     const liveSuccess = userRes.status === 'fulfilled' || contribRes.status === 'fulfilled';
 
-    renderProfile(user, totalContrib, totalStars, liveSuccess ? 'LIVE // SYNCED' : 'SNAPSHOT');
+    renderProfile(
+      user,
+      totalContrib,
+      totalStars,
+      liveSuccess ? 'LIVE // SYNCED' : 'SNAPSHOT',
+      ownRepos.length
+    );
     renderRepoCards(repos);
     if (contributions) {
       renderHeatmap(contributions, repos);
@@ -286,6 +495,7 @@ export async function initLiveGitHub() {
   } catch {
     const badgeEl = document.getElementById('gh-sync-badge');
     if (badgeEl && !cached) badgeEl.textContent = 'SNAPSHOT';
+    if (!cached) updateBannerStatus('SNAPSHOT');
   }
 }
 

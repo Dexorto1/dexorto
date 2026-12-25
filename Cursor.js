@@ -1,8 +1,8 @@
 /**
- * Refined Animatic Objects Cursor & Geometric Trail System
- * - Core 4-point star / diamond reticle with zero-lag tactile tracking
- * - Lagged SVG orbital bracket assembly with velocity lean
- * - Trailing monochrome & forest-green geometric shards + click shockwaves
+ * Sakura Editorial Reticle Cursor & Petal Trail System
+ * - Gates cursor:none behind body.has-custom-cursor so native cursor stays safe on fallback
+ * - Uses event delegation so dynamic heatmap cells & dock controls react cleanly
+ * - Emits delicate sakura-rose & ink geometric motes and expanding diamond click bursts
  */
 export function initCustomCursor() {
   if (
@@ -18,6 +18,8 @@ export function initCustomCursor() {
   const trailCanvas = document.getElementById('cursor-trail-canvas');
 
   if (!dot || !ring) return null;
+
+  document.body.classList.add('has-custom-cursor');
 
   const ctx = trailCanvas ? trailCanvas.getContext('2d') : null;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -48,24 +50,24 @@ export function initCustomCursor() {
 
   const motes = [];
   const bursts = [];
-  const motePalette = ['#f5f7f5', '#5c9476', '#245940'];
+  const motePalette = ['#8c2d45', '#b84a68', '#0f0d0e'];
 
   const lerp = (start, end, factor) => start + (end - start) * factor;
 
   const spawnMote = (x, y, vx, vy) => {
-    if (motes.length >= 26) motes.shift();
+    if (motes.length >= 22) motes.shift();
     motes.push({
       x: x + (Math.random() - 0.5) * 6,
       y: y + (Math.random() - 0.5) * 6,
-      vx: vx * 0.12 + (Math.random() - 0.5) * 0.7,
-      vy: vy * 0.12 + (Math.random() - 0.5) * 0.7 - 0.2,
-      size: 2.2 + Math.random() * 2.8,
+      vx: vx * 0.1 + (Math.random() - 0.5) * 0.6,
+      vy: vy * 0.1 + (Math.random() - 0.5) * 0.6 - 0.18,
+      size: 2.2 + Math.random() * 2.6,
       rotation: Math.random() * Math.PI,
-      spin: (Math.random() - 0.5) * 0.14,
+      spin: (Math.random() - 0.5) * 0.12,
       life: 1,
-      decay: 0.032 + Math.random() * 0.02,
+      decay: 0.036 + Math.random() * 0.02,
       color: motePalette[Math.floor(Math.random() * motePalette.length)],
-      kind: Math.random() > 0.45 ? 'star' : 'diamond'
+      kind: Math.random() > 0.45 ? 'petal' : 'diamond'
     });
   };
 
@@ -73,15 +75,15 @@ export function initCustomCursor() {
     bursts.push({
       x,
       y,
-      radius: 8,
-      maxRadius: 34,
+      radius: 7,
+      maxRadius: 30,
       rotation: Math.random() * Math.PI * 0.5,
       life: 1
     });
-    for (let i = 0; i < 6; i++) {
-      const angle = (Math.PI * 2 * i) / 6 + Math.random() * 0.35;
-      const speed = 1.6 + Math.random() * 1.4;
-      spawnMote(x, y, Math.cos(angle) * speed * 6, Math.sin(angle) * speed * 6);
+    for (let i = 0; i < 5; i++) {
+      const angle = (Math.PI * 2 * i) / 5 + Math.random() * 0.3;
+      const speed = 1.4 + Math.random() * 1.2;
+      spawnMote(x, y, Math.cos(angle) * speed * 5.5, Math.sin(angle) * speed * 5.5);
     }
   };
 
@@ -115,7 +117,7 @@ export function initCustomCursor() {
     }
 
     const distSinceSpawn = Math.hypot(mouseX - lastSpawnX, mouseY - lastSpawnY);
-    if (ctx && distSinceSpawn > 18) {
+    if (ctx && distSinceSpawn > 22) {
       spawnMote(mouseX, mouseY, velocityX, velocityY);
       lastSpawnX = mouseX;
       lastSpawnY = mouseY;
@@ -151,53 +153,52 @@ export function initCustomCursor() {
     if (ambientBg) ambientBg.classList.add('active');
   };
 
+  // Delegated hover tracking so dynamically injected heatmap cells & controls work
+  const interactiveSelector = 'a, button, input, textarea, .dock-scrubber, .heatmap-cell';
+  const cardSelector = '.custom-spotlight-card, .project-card, .skill-card';
+
+  const onPointerOver = (e) => {
+    if (e.target.closest(interactiveSelector)) {
+      ring.classList.add('cursor-hover');
+      dot.classList.add('cursor-hover');
+    }
+    if (e.target.closest(cardSelector)) {
+      ring.classList.add('cursor-card-hover');
+    }
+  };
+
+  const onPointerOut = (e) => {
+    const related = e.relatedTarget;
+    if (e.target.closest(interactiveSelector) && (!related || !related.closest(interactiveSelector))) {
+      ring.classList.remove('cursor-hover');
+      dot.classList.remove('cursor-hover');
+    }
+    if (e.target.closest(cardSelector) && (!related || !related.closest(cardSelector))) {
+      ring.classList.remove('cursor-card-hover');
+    }
+  };
+
   window.addEventListener('mousemove', onMouseMove, { passive: true });
   window.addEventListener('mousedown', onMouseDown);
   window.addEventListener('mouseup', onMouseUp);
   document.addEventListener('mouseleave', onMouseLeave);
   document.addEventListener('mouseenter', onMouseEnter);
-
-  const clickableSelectors = 'a, button, input, textarea, .btn, .filter-btn, .channel-row';
-  document.querySelectorAll(clickableSelectors).forEach((el) => {
-    el.addEventListener('mouseenter', () => {
-      ring.classList.add('cursor-hover');
-      dot.classList.add('cursor-hover');
-    });
-    el.addEventListener('mouseleave', () => {
-      ring.classList.remove('cursor-hover');
-      dot.classList.remove('cursor-hover');
-    });
-  });
-
-  const cardSelectors = '.custom-spotlight-card, .hero-dossier';
-  document.querySelectorAll(cardSelectors).forEach((card) => {
-    card.addEventListener('mouseenter', () => {
-      ring.classList.add('cursor-card-hover');
-    });
-    card.addEventListener('mouseleave', () => {
-      ring.classList.remove('cursor-card-hover');
-    });
-  });
+  document.addEventListener('mouseover', onPointerOver);
+  document.addEventListener('mouseout', onPointerOut);
 
   const drawMote = (m) => {
     ctx.save();
-    ctx.globalAlpha = Math.max(0, m.life * 0.72);
+    ctx.globalAlpha = Math.max(0, m.life * 0.65);
     ctx.translate(m.x, m.y);
     ctx.rotate(m.rotation);
     ctx.fillStyle = m.color;
 
-    if (m.kind === 'star') {
+    if (m.kind === 'petal') {
       const s = m.size;
-      const inner = s * 0.28;
       ctx.beginPath();
-      ctx.moveTo(0, -s);
-      ctx.lineTo(inner, -inner);
-      ctx.lineTo(s, 0);
-      ctx.lineTo(inner, inner);
-      ctx.lineTo(0, s);
-      ctx.lineTo(-inner, inner);
-      ctx.lineTo(-s, 0);
-      ctx.lineTo(-inner, -inner);
+      ctx.moveTo(0, s);
+      ctx.quadraticCurveTo(s * 0.85, 0, 0, -s);
+      ctx.quadraticCurveTo(-s * 0.85, 0, 0, s);
       ctx.closePath();
       ctx.fill();
     } else {
@@ -221,8 +222,8 @@ export function initCustomCursor() {
     const dx = mouseX - ringX;
     const dy = mouseY - ringY;
     const speed = Math.min(18, Math.hypot(dx, dy));
-    const tiltDeg = Math.max(-10, Math.min(10, dx * 0.35));
-    const scaleStretch = isDown ? 0.88 : 1 + speed * 0.004;
+    const tiltDeg = Math.max(-8, Math.min(8, dx * 0.3));
+    const scaleStretch = isDown ? 0.88 : 1 + speed * 0.0035;
 
     ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%) rotate(${tiltDeg.toFixed(2)}deg) scale(${scaleStretch.toFixed(3)})`;
 
@@ -247,16 +248,16 @@ export function initCustomCursor() {
       for (let i = bursts.length - 1; i >= 0; i--) {
         const b = bursts[i];
         b.radius = lerp(b.radius, b.maxRadius, 0.18);
-        b.life -= 0.055;
+        b.life -= 0.06;
         if (b.life <= 0) {
           bursts.splice(i, 1);
           continue;
         }
         ctx.save();
-        ctx.globalAlpha = Math.max(0, b.life * 0.65);
+        ctx.globalAlpha = Math.max(0, b.life * 0.62);
         ctx.translate(b.x, b.y);
         ctx.rotate(b.rotation);
-        ctx.strokeStyle = '#5c9476';
+        ctx.strokeStyle = '#b84a68';
         ctx.lineWidth = 1.25;
         const r = b.radius;
         ctx.beginPath();
@@ -277,12 +278,15 @@ export function initCustomCursor() {
 
   return {
     destroy: () => {
+      document.body.classList.remove('has-custom-cursor');
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('mousedown', onMouseDown);
       window.removeEventListener('mouseup', onMouseUp);
       if (trailCanvas) window.removeEventListener('resize', resizeTrail);
       document.removeEventListener('mouseleave', onMouseLeave);
       document.removeEventListener('mouseenter', onMouseEnter);
+      document.removeEventListener('mouseover', onPointerOver);
+      document.removeEventListener('mouseout', onPointerOut);
       cancelAnimationFrame(animId);
     }
   };

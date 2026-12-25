@@ -1,4 +1,4 @@
-const MESSAGE_COOLDOWN_MS = 15 * 1000; // 15 seconds between each message per IP
+const MESSAGE_COOLDOWN_MS = 10 * 1000; // 10 seconds between each message per IP
 const ipLastMessageAt = new Map();
 
 export function checkRateLimit(ip, now = Date.now()) {
@@ -38,6 +38,7 @@ const getCorsHeaders = (request) => {
     "Access-Control-Allow-Origin": allowOrigin,
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Expose-Headers": "Retry-After",
   };
 };
 

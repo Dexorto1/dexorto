@@ -1,10 +1,10 @@
 /**
- * SpotlightCard component for subtle dark-green / monochrome spotlight tracking on hover.
+ * SpotlightCard component for subtle sakura-blush spotlight tracking on hover.
  */
 export function initSpotlightCard(element, options = {}) {
   if (!element) return null;
-  const spotlightColor = options.spotlightColor || 'rgba(36, 89, 64, 0.22)';
-  const radius = options.radius || 300;
+  const spotlightColor = options.spotlightColor || 'rgba(219, 174, 179, 0.24)';
+  const radius = options.radius || 280;
 
   element.style.setProperty('--spotlight-color', spotlightColor);
   element.style.setProperty('--spotlight-radius', `${radius}px`);

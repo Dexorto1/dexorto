@@ -1,6 +1,6 @@
 import { Renderer, Camera, Geometry, Program, Mesh } from './ogl.js';
 
-const defaultColors = ['#f5f7f5', '#245940', '#5c9476'];
+const defaultColors = ['#ffffff', '#e6c6ca', '#b84a68'];
 
 const hexToRgb = (hex) => {
   hex = hex.replace(/^#/, '');
@@ -80,7 +80,7 @@ const fragment = /* glsl */ `
 `;
 
 /**
- * Initializes subtle WebGL atmospheric particles in monochrome & dark forest green.
+ * Initializes subtle WebGL atmospheric particles in soft sakura blossom tones.
  */
 export function initParticles(container, options = {}) {
   if (!container) return null;
